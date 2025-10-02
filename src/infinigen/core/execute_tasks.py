@@ -63,6 +63,87 @@ def render(
         render_image_func(frames_folder=Path(output_folder), camera=camera)
 
 
+@gin.configurable
+def render_eevee(
+    scene_seed,
+    output_folder,
+    camera,
+    render_type="full",
+    resample_idx=None,
+    hide_water=False,
+    frame_range=[1, 1],
+):
+    """Render using the new Eevee API from infinigen2."""
+    import numpy as np
+
+    import procfunc as pf
+    from infinigen2.exporters import render_eevee as eevee_module
+    from infinigen2.exporters.util.format import ExportType, RenderPass
+
+    if hide_water and "water_fine" in bpy.data.objects:
+        logger.info("Hiding water fine")
+        bpy.data.objects["water_fine"].hide_render = True
+        bpy.data.objects["water_fine"].hide_viewport = True
+    if resample_idx is not None and resample_idx != 0:
+        resample_scene(int_hash((scene_seed, resample_idx)))
+
+    # Wrap the Blender camera as a procfunc CameraObject
+    pf_camera = pf.CameraObject(camera)
+
+    # Get all mesh objects in the scene - wrap them as procfunc objects
+    objects = [pf.MeshObject(obj) for obj in bpy.data.objects if obj.type == "MESH"]
+
+    frame_start = frame_range[0]
+    frame_end = frame_range[1]
+
+    with Timer("Render Eevee Frames"):
+        if render_type == "full":
+            # Main rendering passes
+            render_passes = [
+                RenderPass(ExportType.IMAGE, Path("Image_%f.png"), np.uint8),
+            ]
+            eevee_module.render_eevee(
+                objects=objects,
+                camera=pf_camera,
+                output_folder=Path(output_folder),
+                render_passes=render_passes,
+                frame_start=frame_start,
+                frame_end=frame_end,
+                resolution=(
+                    bpy.context.scene.render.resolution_x,
+                    bpy.context.scene.render.resolution_y,
+                ),
+            )
+        elif render_type == "flat":
+            # Ground truth rendering passes
+            gt_render_passes = [
+                RenderPass(ExportType.DEPTH, Path("Depth_%f.npy"), np.float32),
+                RenderPass(
+                    ExportType.SURFACE_NORMAL, Path("SurfaceNormal_%f.npy"), np.float32
+                ),
+                RenderPass(
+                    ExportType.OPTICAL_FLOW, Path("OpticalFlow_%f.npy"), np.float32
+                ),
+                RenderPass(
+                    ExportType.OBJECT_INDEX, Path("ObjectIndex_%f.npy"), np.uint32
+                ),
+            ]
+            eevee_module.render_eevee_ground_truth(
+                objects=objects,
+                camera=pf_camera,
+                output_folder=Path(output_folder),
+                render_passes=gt_render_passes,
+                frame_start=frame_start,
+                frame_end=frame_end,
+                resolution=(
+                    bpy.context.scene.render.resolution_x,
+                    bpy.context.scene.render.resolution_y,
+                ),
+            )
+        else:
+            raise ValueError(f"Unknown render_type: {render_type}")
+
+
 def is_static(obj):
     while True:
         if obj.name.startswith("scatter:"):
@@ -322,6 +403,7 @@ def execute_tasks(
 
     if need_terrain_processing and (
         Task.Render in task
+        or Task.RenderEevee in task
         or Task.GroundTruth in task
         or Task.MeshSave in task
         or Task.Export in task
@@ -340,6 +422,15 @@ def execute_tasks(
             output_folder=output_folder,
             camera=active_camera,
             resample_idx=resample_idx,
+        )
+
+    if Task.RenderEevee in task:
+        render_eevee(
+            scene_seed,
+            output_folder=output_folder,
+            camera=active_camera,
+            resample_idx=resample_idx,
+            frame_range=frame_range,
         )
 
     if Task.Export in task:

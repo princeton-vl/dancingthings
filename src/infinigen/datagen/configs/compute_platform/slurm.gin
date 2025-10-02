@@ -84,3 +84,19 @@ ground_truth/queue_render.mem_gb = 48
 ground_truth/queue_render.hours = 48
 ground_truth/queue_render.gpus = 0
 ground_truth/queue_render.render_type = "flat"
+
+# Eevee Rendering
+queue_render_eevee.submit_cmd = @slurm_submit_cmd
+queue_render_eevee.hours = 24
+
+rendereevee/queue_render_eevee.mem_gb = 48
+rendereevee/queue_render_eevee.cpus = 8
+rendereevee/queue_render_eevee.gpus = 1
+rendereevee/queue_render_eevee.render_type = "full"
+rendereevee/queue_render_eevee.exclude_gpus = ['gtx_1080', 'k80']
+
+eevee_ground_truth/queue_render_eevee.mem_gb = 48
+eevee_ground_truth/queue_render_eevee.hours = 24
+eevee_ground_truth/queue_render_eevee.gpus = 1
+eevee_ground_truth/queue_render_eevee.render_type = "flat"
+eevee_ground_truth/queue_render_eevee.exclude_gpus = ['gtx_1080', 'k80']

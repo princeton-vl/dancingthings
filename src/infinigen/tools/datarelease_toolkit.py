@@ -349,6 +349,18 @@ def reorganize_old_framesfolder(frames_old):
         "pipeline_coarse.csv",
     ]
 
+    # Check if folder is already organized (contains camera subdirectories)
+    has_camera_subdirs = any(
+        p.is_dir() and p.name.startswith("camera_") for p in frames_old.iterdir()
+    )
+
+    # If already organized with camera subdirectories, skip reorganization
+    if has_camera_subdirs:
+        # If this is not already the "frames" folder, move it there
+        if frames_dest != frames_old and not frames_dest.exists():
+            shutil.move(frames_old, frames_dest)
+        return
+
     for img_path in frames_old.iterdir():
         if img_path.is_dir() or img_path.name in excludes:
             continue
@@ -359,7 +371,17 @@ def reorganize_old_framesfolder(frames_old):
         shutil.move(img_path, new_path)
 
     if frames_dest != frames_old:
-        frames_old.rmdir()
+        # Only try to remove if it's actually empty
+        try:
+            frames_old.rmdir()
+        except OSError as e:
+            # If directory is not empty, it might contain subdirectories we want to keep
+            # Just skip the removal
+            import logging
+
+            logging.getLogger(__name__).debug(
+                f"Could not remove {frames_old}, may contain subdirectories: {e}"
+            )
 
 
 def fix_frames_folderstructure(p):

@@ -27,6 +27,24 @@ def get_suffix(indices):
     return suffix
 
 
+def get_suffix_without_frame(indices):
+    """Get suffix without the frame number component for folder naming."""
+    suffix = ""
+
+    if indices is None:
+        return suffix
+
+    indices = copy(indices)
+
+    for key in SUFFIX_ORDERING:
+        if key == "frame":
+            continue  # Skip frame number
+        val = indices.get(key, 0)
+        suffix += "_" + str(val)
+
+    return suffix
+
+
 def parse_suffix(s):
     if isinstance(s, Path):
         s = s.name

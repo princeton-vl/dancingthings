@@ -9,6 +9,7 @@ class Task:
     Populate = "populate"
     FineTerrain = "fine_terrain"
     Render = "render"
+    RenderEevee = "render_eevee"
     GroundTruth = "ground_truth"
     MeshSave = "mesh_save"
     Export = "export"

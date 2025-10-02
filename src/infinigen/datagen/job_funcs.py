@@ -410,9 +410,13 @@ def queue_render(
     **submit_kwargs,
 ):
     input_suffix = get_suffix(input_indices)
-    output_suffix = get_suffix(output_indices)
 
-    output_folder = Path(f"{folder}/frames{output_suffix}")
+    # Use suffix without frame number for folder name to avoid creating separate folders per frame
+    from infinigen.tools.suffixes import get_suffix_without_frame
+
+    output_suffix_folder = get_suffix_without_frame(output_indices)
+
+    output_folder = Path(f"{folder}/frames{output_suffix_folder}")
 
     input_folder_priority_options = [
         f"fine{input_suffix}",
@@ -441,6 +445,75 @@ def queue_render(
         )
         + f"""
         render.render_image_func=@{render_type}/render_image
+        LOG_DIR='{folder / "logs"}'
+    """.split("\n")
+        + overrides
+    )
+
+    with (folder / "run_pipeline.sh").open("a") as f:
+        f.write(f"{' '.join(' '.join(cmd).split())}\n\n")
+
+    res = submit_cmd(
+        cmd,
+        folder=folder,
+        name=name,
+        slurm_exclude=nodes_with_gpus(*exclude_gpus),
+        **submit_kwargs,
+    )
+    return res, output_folder
+
+
+@gin.configurable
+def queue_render_eevee(
+    submit_cmd,
+    folder,
+    name,
+    seed,
+    render_type,
+    configs,
+    taskname=None,
+    overrides=[],
+    exclude_gpus=[],
+    input_indices=None,
+    output_indices=None,
+    **submit_kwargs,
+):
+    input_suffix = get_suffix(input_indices)
+
+    # Use suffix without frame number for folder name to avoid creating separate folders per frame
+    from infinigen.tools.suffixes import get_suffix_without_frame
+
+    output_suffix_folder = get_suffix_without_frame(output_indices)
+
+    output_folder = Path(f"{folder}/frames{output_suffix_folder}")
+
+    input_folder_priority_options = [
+        f"fine{input_suffix}",
+        "fine",
+        f"coarse{input_suffix}",
+        "coarse",
+    ]
+
+    for option in input_folder_priority_options:
+        input_folder = f"{folder}/{option}"
+        if (Path(input_folder) / "scene.blend").exists():
+            break
+    else:
+        logger.warning(
+            f"No scene.blend found in {input_folder} for any of {input_folder_priority_options}"
+        )
+
+    cmd = (
+        get_cmd(
+            seed,
+            "render_eevee",
+            configs,
+            taskname,
+            input_folder=input_folder,
+            output_folder=f"{output_folder}",
+        )
+        + f"""
+        render_eevee.render_type='{render_type}'
         LOG_DIR='{folder / "logs"}'
     """.split("\n")
         + overrides
