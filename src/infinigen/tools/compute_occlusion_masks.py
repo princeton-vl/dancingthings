@@ -59,19 +59,10 @@ def get_mask(depth, flow, dst_depth):
     return mask
 
 
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
-    parser.add_argument("target_frames_dir", type=Path)
-    parser.add_argument("point_traj_source_frame", type=int)
-    args = parser.parse_args()
-    assert args.target_frames_dir.exists()
-    assert args.target_frames_dir.name.startswith("frames_")
-
-    for file_path in args.target_frames_dir.glob("*.npy"):
+def _process_flat(frames_dir: Path, point_traj_source_frame: int):
+    for file_path in frames_dir.glob("*.npy"):
         info = parse_suffix(file_path.name)
         data_type = file_path.name.split("_")[0]
-        if not file_path.name.endswith(".npy"):
-            continue
         if data_type == "Flow3D":
             depth_info = dict(info)
             depth = np.load(
@@ -83,7 +74,7 @@ if __name__ == "__main__":
             )
         elif data_type == "PointTraj3D":
             depth_info = dict(info)
-            depth_info["frame"] = args.point_traj_source_frame
+            depth_info["frame"] = point_traj_source_frame
             depth = np.load(
                 file_path.parent / ("Depth" + get_suffix(depth_info) + ".npy")
             )
@@ -105,3 +96,36 @@ if __name__ == "__main__":
             ),
             mask.astype(np.uint8) * 255,
         )
+
+
+def _process_hierarchical(frames_dir: Path):
+    for camera_dir in sorted((frames_dir / "Flow3D").iterdir()):
+        camera = camera_dir.name
+        depth_camera_dir = frames_dir / "Depth" / camera
+        out_dir = frames_dir / "Flow3DMask" / camera
+        out_dir.mkdir(parents=True, exist_ok=True)
+        for file_path in sorted(camera_dir.glob("Flow3D_*.npy")):
+            info = parse_suffix(file_path.name)
+            depth_info = dict(info)
+            depth = np.load(depth_camera_dir / ("Depth" + get_suffix(depth_info) + ".npy"))
+            depth_info["frame"] += 1
+            dst_depth = np.load(depth_camera_dir / ("Depth" + get_suffix(depth_info) + ".npy"))
+            mask = get_mask(depth, np.load(file_path), dst_depth)
+            out_stem = "Flow3DMask" + file_path.name[len("Flow3D") :]
+            # np.save(out_dir / out_stem, mask)
+            np.save(out_dir / out_stem, mask.astype(np.uint8) * 255)  # store as 0/255 to match .png scale for consistent MASK_POOL resizing
+            cv2.imwrite(str(out_dir / (out_stem[:-4] + ".png")), mask.astype(np.uint8) * 255)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("target_frames_dir", type=Path)
+    parser.add_argument("point_traj_source_frame", type=int, nargs="?", default=None)
+    args = parser.parse_args()
+    assert args.target_frames_dir.exists()
+
+    if args.target_frames_dir.name.startswith("frames_"):
+        assert args.point_traj_source_frame is not None
+        _process_flat(args.target_frames_dir, args.point_traj_source_frame)
+    else:
+        _process_hierarchical(args.target_frames_dir)
