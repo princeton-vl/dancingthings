@@ -126,6 +126,7 @@ def slurm_submit_cmd(
     slurm_nodelist=None,
     slurm_partition=None,
     slurm_exclude: list = None,
+    slurm_node_exclude: list = None,
     slurm_niceness=None,
     **_,
 ):
@@ -141,6 +142,8 @@ def slurm_submit_cmd(
     )
 
     exclude = get_slurm_banned_nodes()
+    if slurm_node_exclude is not None:
+        exclude += slurm_node_exclude
     if slurm_exclude is not None:
         exclude += slurm_exclude
     if len(exclude):
@@ -186,6 +189,7 @@ def slurm_submit_cmd(
             "Callable with submit_cmd is deprecated, please submit a commandline string"
         )
 
+    wait = 60
     while True:
         try:
             render_fn = submitit.helpers.CommandFunction(cmd)
@@ -193,7 +197,8 @@ def slurm_submit_cmd(
         except submitit.core.utils.FailedJobError as e:
             current_time_str = datetime.now().strftime("%m/%d %I:%M%p")
             print(f"[{current_time_str}] Job submission failed with error:\n{e}")
-            time.sleep(60)
+            time.sleep(wait)
+            wait = min(wait * 2, 1800)
 
 
 @gin.configurable
@@ -817,7 +822,7 @@ def main(args, shuffle=True, wandb_project="render", upload_commandfile_method=N
 
         print_stats_block(args.output_folder, start_time, log_stats)
 
-        time.sleep(2)
+        time.sleep(30)
 
     any_crashed = any(j.get("any_fatal_crash", False) for j in all_scenes)
     sys.exit(1 if any_crashed else 0)

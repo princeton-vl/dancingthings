@@ -41,6 +41,7 @@ IMAGE_RESIZE_ACTIONS = {
     ("Objects", ".json", "COMPRESS_JSON", "NO_INTERP"),
     ("Flow3D_", ".npy", "SINGLE_RES", "INTER_NEAREST"),
     ("Flow3D_", ".png", "SINGLE_RES", "INTER_LINEAR"),
+    ("Flow3DMask", ".npy", "SINGLE_RES", "MASK_POOL"),  # .npy stored as 0/255 to match .png
     ("Flow3DMask", ".png", "SINGLE_RES", "MASK_POOL"),
     ("OcclusionBoundaries", ".png", "ORIG_RES", "NO_INTERP"),
     ("AO", ".png", "SINGLE_RES", "NO_INTERP"),
@@ -223,42 +224,61 @@ def resize_inplace(img_path, target_shape, interp_method, npz_prefix="NPZ_"):
             raise ValueError(f"{img_path.suffix=}")
 
 
+def _apply_resize_action(target_path, scene_folder, action, interp_method, base_img_res):
+    print(target_path.relative_to(scene_folder.parent), action, interp_method)
+    match action:
+        case "SINGLE_RES":
+            resize_inplace(target_path, base_img_res, interp_method)
+        case "DOUBLE_RES":
+            resize_inplace(target_path, base_img_res * 2, interp_method)
+        case "ORIG_RES":
+            pass
+        case "COMPRESS_JSON":
+            assert interp_method == "NO_INTERP"
+            optimize_json_inplace(target_path)
+        case "NO_ACTION":
+            assert interp_method == "NO_INTERP"
+        case _:
+            raise ValueError(f"Unrecognized {action=}")
+
+
 def optimize_groundtruth_filesize(scene_folder):
-    frames_folders = sorted(list(scene_folder.glob("frames_*")))
+    frames_dir = scene_folder / "frames"
+    flat_folders = sorted(list(scene_folder.glob("frames_*")))
 
-    if len(frames_folders) == 0:
-        raise ValueError(f"Couldnt find frames_* in {scene_folder}")
+    if frames_dir.exists():
+        image_camera_dirs = sorted((frames_dir / "Image").iterdir()) if (frames_dir / "Image").exists() else []
+        if not image_camera_dirs:
+            raise ValueError(f"Couldnt find frames/Image/ in {scene_folder}")
+        first_folder_image_paths = sorted(image_camera_dirs[0].glob("Image*.png"))
+        base_img_res = np.array(imageio.imread(first_folder_image_paths[0]).shape[:2])
 
-    first_folder_image_paths = list(frames_folders[0].glob("Image*.png"))
-    base_img_res = np.array(imageio.imread(first_folder_image_paths[0]).shape[:2])
-
-    for frames_folder in frames_folders:
         for dtype, ext, action, interp_method in IMAGE_RESIZE_ACTIONS:
-            targets = sorted(list(frames_folder.glob(f"{dtype}*{ext}")))
+            dtype_folder = frames_dir / dtype.rstrip("_")
+            if not dtype_folder.exists():
+                continue
+            for camera_dir in sorted(dtype_folder.iterdir()):
+                for target_path in sorted(camera_dir.glob(f"{dtype}*{ext}")):
+                    _apply_resize_action(target_path, scene_folder, action, interp_method, base_img_res)
 
-            if len(targets) != len(first_folder_image_paths):
-                raise ValueError(
-                    f"Found incorrect {len(targets)=} for {dtype=} {ext=} in {frames_folder=}, expected {len(first_folder_image_paths)}"
-                )
+    elif len(flat_folders) > 0:
+        first_folder_image_paths = list(flat_folders[0].glob("Image*.png"))
+        base_img_res = np.array(imageio.imread(first_folder_image_paths[0]).shape[:2])
 
-            for target_path in targets:
-                print(
-                    target_path.relative_to(scene_folder.parent), action, interp_method
-                )
-                match action:
-                    case "SINGLE_RES":
-                        resize_inplace(target_path, base_img_res, interp_method)
-                    case "DOUBLE_RES":
-                        resize_inplace(target_path, base_img_res * 2, interp_method)
-                    case "ORIG_RES":
-                        pass
-                    case "COMPRESS_JSON":
-                        assert interp_method == "NO_INTERP"
-                        optimize_json_inplace(target_path)
-                    case "NO_ACTION":
-                        assert interp_method == "NO_INTERP"
-                    case _:
-                        raise ValueError(f"Unrecognized {action=}")
+        for frames_folder in flat_folders:
+            for dtype, ext, action, interp_method in IMAGE_RESIZE_ACTIONS:
+                targets = sorted(list(frames_folder.glob(f"{dtype}*{ext}")))
+
+                if len(targets) != len(first_folder_image_paths):
+                    raise ValueError(
+                        f"Found incorrect {len(targets)=} for {dtype=} {ext=} in {frames_folder=}, expected {len(first_folder_image_paths)}"
+                    )
+
+                for target_path in targets:
+                    _apply_resize_action(target_path, scene_folder, action, interp_method, base_img_res)
+
+    else:
+        raise ValueError(f"Couldnt find frames or frames_* in {scene_folder}")
 
 
 def parse_jobscene_path(args):

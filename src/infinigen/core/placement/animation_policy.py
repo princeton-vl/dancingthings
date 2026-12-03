@@ -187,6 +187,8 @@ class AnimPolicyRandomWalkLookaround:
         rot_vars=(5, 0, 5),
         motion_dir_zoff=("uniform", 0, 360),
         force_single_keyframe=False,
+        ignore_missed_rays=False,
+        z_sampler=None,
     ):
         self.speed = random_general(speed)
 
@@ -199,6 +201,8 @@ class AnimPolicyRandomWalkLookaround:
         self.motion_dir_zoff = motion_dir_zoff
 
         self.force_single_keyframe = force_single_keyframe
+        self.ignore_missed_rays = ignore_missed_rays
+        self.z_sampler = z_sampler
 
     def __call__(self, obj, frame_curr, bvh, retry_pct):
         if self.motion_dir_euler is None:
@@ -212,13 +216,18 @@ class AnimPolicyRandomWalkLookaround:
             self.motion_dir_euler = copy(orig_motion_dir_euler)
             self.motion_dir_euler[2] += np.deg2rad(random_general(self.yaw_sampler))
             step = random_general(self.step_range)
-            off = Euler(self.motion_dir_euler, "XYZ").to_matrix() @ Vector(
-                (0, 0, -step)
-            )
+            if obj.name.startswith("camrig."):
+                local_off = Vector((0, 0, -step))
+            else:
+                local_off = Vector((0, step, 0))
+            off = Euler(self.motion_dir_euler, "XYZ").to_matrix() @ local_off
             off.z = 0
             return off
 
-        pos = walk_same_altitude(obj.location, sampler, bvh)
+        pos = walk_same_altitude(obj.location, sampler, bvh, ignore_missed_rays=self.ignore_missed_rays)
+
+        if self.z_sampler is not None:
+            pos.z += random_general(self.z_sampler)
 
         step_speed = self.speed * random_general(self.step_speed_mult)
         time = np.linalg.norm(pos - obj.location) / step_speed
@@ -372,6 +381,7 @@ def try_animate_trajectory(
     keyframe,
     duration_frames,
     validate_pose_func=None,
+    stride=1,
     max_step_tries=50,
     verbose=True,
 ):
@@ -383,7 +393,7 @@ def try_animate_trajectory(
         orig_rot = copy(obj.rotation_euler)
         for retry in range(max_step_tries):
             obj.location, obj.rotation_euler = orig_loc, orig_rot
-            bpy.context.view_layer.update()
+            # bpy.context.view_layer.update()  # disabled: triggers geometry evaluation causing SIGSEGV on complex objects
             try:
                 loc, rot, duration, interp = policy_func(
                     obj,
@@ -406,6 +416,7 @@ def try_animate_trajectory(
                 step_end_frame,
                 bvh,
                 validate_pose_func,
+                stride=stride,
                 check_straight_line=False,
             ):
                 logger.debug(
@@ -458,7 +469,7 @@ def try_animate_with_pathfinding(
         orig_rot = copy(obj.rotation_euler)
         for retry in range(max_step_tries):
             obj.location, obj.rotation_euler = orig_loc, orig_rot
-            bpy.context.view_layer.update()
+            # bpy.context.view_layer.update()  # disabled: triggers geometry evaluation causing SIGSEGV on complex objects
             try:
                 loc, rot, duration, interp = policy_func(
                     obj,
@@ -593,6 +604,7 @@ def animate_trajectory(
     bvh,
     policy_func,
     validate_pose_func=None,
+    stride=1,
     max_step_tries=25,
     max_full_retries=40,
     retry_rotation=False,
@@ -633,6 +645,7 @@ def animate_trajectory(
             keyframe,
             duration_frames,
             validate_pose_func,
+            stride,
             max_step_tries,
             verbose,
         ]
