@@ -2,6 +2,8 @@
 # This source code is licensed under the BSD 3-Clause license found in the LICENSE file in the root directory of this source tree.
 
 # Authors:
+# - Stamatis Alexandropoulos: DancingThings opengl, masks, optimize tasks
+# - Karhan Kayan: Eevee rendering
 # - Alex Raistrick: refactor, local rendering, video rendering
 # - Lahav Lipson: stereo version, local rendering
 # - David Yan: export integration
@@ -625,7 +627,7 @@ def queue_opengl(
 
     input_folder = (
         Path(folder) / f"savemesh{output_suffix}"
-    )  # OUTPUT SUFFIX IS CORRECT HERE. I know its weird. But input suffix really means 'prev tier of the pipeline
+    )
     # dst_output_indices = dict(output_indices)
     start_frame, end_frame = output_indices["frame"], output_indices["last_cam_frame"]
 

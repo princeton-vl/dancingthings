@@ -1,11 +1,11 @@
 spd_deform.n_u = 4
 spd_deform.n_v = 4
 spd_deform.n_w = 4
-spd_deform.n_t = 10
+spd_deform.n_t = 40
 spd_deform.degree_u = 3
 spd_deform.degree_v = 3
 spd_deform.degree_w = 3
 spd_deform.degree_t = 3
-spd_deform.A = 0.1
-spd_deform.n_frames = 20
+spd_deform.A = 0.3
+spd_deform.n_frames = 100
 spd_deform.W = None

@@ -1,3 +1,8 @@
+# Copyright (C) 2024, Princeton University.
+# This source code is licensed under the BSD 3-Clause license found in the LICENSE file in the root directory of this source tree.
+
+# Authors: Stamatis Alexandropoulos
+
 import logging
 
 import bpy
@@ -8,7 +13,7 @@ from scipy.interpolate import BSpline
 
 logger = logging.getLogger(__name__)
 
-
+# Create the knot vector
 def build_knot_vector(degree, n_ctrl):
     return utilities.generate_knot_vector(degree, n_ctrl)
 
@@ -162,12 +167,7 @@ def spd_deform(
     rng = np.random.default_rng(seed)
     Q = rng.uniform(-A, A, size=(n_u, n_v, n_w, n_t, 3))
 
-    # Prevent surface self-intersection on thin objects (rugs, blankets):
-    # along a thin axis, each control layer may close at most 90% of its
-    # rest gap to the layer below; separating is unrestricted. Ordered
-    # control layers keep the interpolated surfaces ordered (B-splines are
-    # variation-diminishing), so pass-through is impossible while all other
-    # motion (bend, shear, squash, balloon) is left untouched.
+    # Prevents surface self-intersection on thin objects like rugs or blankets
     extent = maxs - mins
     for axis in range(3):
         if extent[axis] < 0.25 * extent.max():

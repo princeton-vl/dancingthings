@@ -2,7 +2,7 @@
 
 compose_nature.independent_cameras = ("choice", [0, 1])
 compute_base_views.min_candidates_ratio = 2
-rrt/validate_cam_pose_rrt.max_proxim_percent=0
+rrt/validate_cam_pose_rrt.max_proxim_percent=0.8
 rrt/AnimPolicyRRT.speed = ('uniform', 0.2, 0.4)
 
 animate.animation_mode = "fly_and_deform"  # options: "fly", "deform", "fly_and_deform"
@@ -10,14 +10,14 @@ animate.animate_walls = False
 
 
 animate.dynamic_rigid_percentage = 1.0
-animate_object.speed = ("uniform", 0.3, 0.8)
+animate_object.speed = ("uniform", 1.5, 3.0)
 animate_object.step_range = ("uniform", 0.5, 1.2)
 animate_object.validate_pose_stride = 1
 animate_object.validate_pose_max_step_tries = 50
 animate_object.max_full_retries = 200
 animate_object.height_offset = ("uniform", 0, 1.5)
 animate_object.z_sampler = ("uniform", -1, 2)
-animate_object.rot_vars = (15, 15, 15)
+animate_object.rot_vars = (30, 30, 30)
 
 animate.simplify_materials_for_flow=True
 # !

@@ -131,3 +131,12 @@ _particle_sampler.cpp
 
 # pytest scratch directories
 pytest-of-*/
+
+# DancingThings: not part of the release (stats of the released HDRI set are shipped as JSON)
+src/infinigen_examples/dancing_things/hdri/hdri_stats.py
+# DancingThings: drive cell, not part of the release
+src/infinigen_examples/dancing_things/generate_coarse_drive.py
+src/infinigen_examples/dancing_things/hooks_drive.py
+src/infinigen_examples/dancing_things/hooks_rigid.py
+src/infinigen_examples/dancing_things/cells/drv.env
+src/infinigen_examples/configs_indoor/drive_cam.gin

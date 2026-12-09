@@ -4,6 +4,7 @@
 # Authors:
 # - Alexander Raistrick: Primary author
 # - Zeyu Ma: Animation with path finding
+# - Stamatis Alexandropoulos: random-walk policy for objects, validation stride
 
 
 import logging

@@ -3,6 +3,7 @@
 # of this source tree.
 
 # Authors: Alexander Raistrick
+# - Stamatis Alexandropoulos: Added a factory_denylist option
 
 import logging
 import typing

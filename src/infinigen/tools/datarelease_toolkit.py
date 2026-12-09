@@ -2,6 +2,8 @@
 # This source code is licensed under the BSD 3-Clause license found in the LICENSE file in the root directory of this source tree.
 
 # Authors: Alexander Raistrick
+# - Stamatis Alexandropoulos: ground truth filesize optimization for the reorganized frames folder
+# - Karhan Kayan: frames reorganization
 
 import argparse
 import json
