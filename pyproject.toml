@@ -50,6 +50,7 @@ terrain = [
 vis = [
     "einops",
     "numba", # for ground truth visuals
+    "flow_vis", # colour PNGs next to MaskedFlow2D .npy
     "pyglet<2" # for trimesh_scene.show()
 ]
 test = [

@@ -32,6 +32,18 @@ queue_render.hours = 24
 queue_render.render_type = "full"
 queue_render.gpus = 1
 
+# Eevee Rendering
+queue_render_eevee.submit_cmd = @local_submit_cmd
+queue_render_eevee.mem_gb = 48
+queue_render_eevee.cpus = 8
+queue_render_eevee.gpus = 1
+queue_render_eevee.hours = 24
+
+rendereevee/queue_render_eevee.mem_gb = 48
+rendereevee/queue_render_eevee.cpus = 8
+rendereevee/queue_render_eevee.gpus = 1
+rendereevee/queue_render_eevee.render_type = "full"
+
 # Upload
 queue_upload.submit_cmd = @local_submit_cmd
 queue_upload.mem_gb = 6
@@ -44,3 +56,27 @@ queue_mesh_save.submit_cmd = @local_submit_cmd
 queue_opengl.submit_cmd = @local_submit_cmd
 ground_truth/queue_render.render_type = "flat"
 ground_truth/queue_render.gpus = 0
+
+queue_delete_fine_blend.submit_cmd = @local_submit_cmd
+queue_delete_fine_blend.mem_gb = 4
+queue_delete_fine_blend.cpus = 1
+queue_delete_fine_blend.gpus = 0
+queue_delete_fine_blend.hours = 1
+
+queue_compute_masks.submit_cmd = @local_submit_cmd
+queue_compute_masks.mem_gb = 16
+queue_compute_masks.cpus = 4
+queue_compute_masks.hours = 4
+queue_compute_masks.gpus = 0
+
+queue_optimize_gt.submit_cmd = @local_submit_cmd
+queue_optimize_gt.mem_gb = 16
+queue_optimize_gt.cpus = 4
+queue_optimize_gt.hours = 4
+queue_optimize_gt.gpus = 0
+
+queue_compute_masked_flow2d.submit_cmd = @local_submit_cmd
+queue_compute_masked_flow2d.mem_gb = 16
+queue_compute_masked_flow2d.cpus = 4
+queue_compute_masked_flow2d.hours = 4
+queue_compute_masked_flow2d.gpus = 0

@@ -356,11 +356,24 @@ def reorganize_old_framesfolder(frames_old):
         p.is_dir() and p.name.startswith("camera_") for p in frames_old.iterdir()
     )
 
-    # If already organized with camera subdirectories, skip reorganization
+    # If already organized with camera subdirectories, move it into frames/
     if has_camera_subdirs:
-        # If this is not already the "frames" folder, move it there
+        # If this is not already the "frames" folder and it does not exist yet, move it there
         if frames_dest != frames_old and not frames_dest.exists():
             shutil.move(frames_old, frames_dest)
+            return
+        for camera_dir in frames_old.iterdir():
+            if not (camera_dir.is_dir() and camera_dir.name.startswith("camera_")):
+                continue
+            for img_path in camera_dir.iterdir():
+                if img_path.is_dir() or img_path.name in excludes:
+                    continue
+                dtype, *_ = img_path.name.split("_")
+                idxs = parse_suffix(img_path.name)
+                new_path = frames_dest / dtype / f"camera_{idxs['subcam']}" / img_path.name
+                new_path.parent.mkdir(exist_ok=True, parents=True)
+                shutil.move(img_path, new_path)
+        shutil.rmtree(frames_old, ignore_errors=True)
         return
 
     for img_path in frames_old.iterdir():

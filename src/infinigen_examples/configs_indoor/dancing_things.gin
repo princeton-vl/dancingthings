@@ -1,0 +1,28 @@
+# DancingThings pipeline switches: populate = camera flight + rigid motion + SPD deformation (+ the cell's
+# textures / sky), render_eevee = the DancingThings render settings (see execute_tasks.py).  Off = inital Infinigen behavior.
+execute_tasks.dancing_things = True
+render_eevee.dancing_things = True
+
+# DancingThings camera-speed distribution (coarse stage).
+# Per scene: level ~ log-uniform[1.0, 6.0] m/s from random.Random(f"{seed}|dist_camspeed");
+# per waypoint: level * uniform[0.7, 1.3] from random.Random(f"{seed}|dist_camspeed_jitter").
+# Overrides the stock rrt/AnimPolicyRRT.speed distribution.
+rrt/AnimPolicyRRT.speed_level = (1.0, 6.0)
+rrt/AnimPolicyRRT.speed_jitter = (0.7, 1.3)
+
+# DancingThings per-scene motion blur (RGB render stage): "auto" reads <run>/shutter_table.json, the table
+# manage_jobs.py writes for its seed list (make_shutter_table.py); override with a path to use another table.
+render_eevee.shutter_table = "auto"
+
+# SPD space-time lattice deformation of the moving assets
+spd_deform.n_u = 4
+spd_deform.n_v = 4
+spd_deform.n_w = 4
+spd_deform.n_t = 40
+spd_deform.degree_u = 3
+spd_deform.degree_v = 3
+spd_deform.degree_w = 3
+spd_deform.degree_t = 3
+spd_deform.A = 0.3
+spd_deform.n_frames = 100
+spd_deform.W = None

@@ -1,264 +1,154 @@
+<p align="center">
 
-<div align="center">
-<img src="docs/images/infinigen.png" width="300"></img>
-</div>
+  <h1 align="center">DancingThings: Procedural Data Generation for Optical Flow with Spline-Based Deformation</h1>
+  <p align="center">
+    <a href="https://stamatisalex.github.io/"><strong>Stamatis Alexandropoulos</strong></a>
+    ·
+    <a href="https://kkayan.com/"><strong>Karhan Kayan</strong></a>
+    ·
+    <a href="https://www.cs.princeton.edu/~jiadeng/"><strong>Jia Deng</strong></a>
+  </p>
+  <h4 align="center">
+  Princeton University
+  </h4>
+</p>
 
-# [Infinigen: Infinite Photorealistic Worlds Using Procedural Generation](https://infinigen.org)
-
-[**Getting Started**](#getting-started)
-| [**Website**](https://infinigen.org/)
-| [**Intro Video**](https://www.youtube.com/watch?v=6tgspeI-GHY)
-| [**Papers**](#papers)
-| [**Documentation**](#documentation)
-| [**Contributing**](#contributing)
-
-<div align="center">
-<a href="https://youtu.be/6tgspeI-GHY"> <img src="docs/images/infinigen_teaser.png" width="100%"></a>
-</div>
-
-## Getting Started
-
-### Getting Started with Infinigen V2
+<h3 align="center"><a href="https://dancingthings.cs.princeton.edu/">Website</a> | <a href="TODO arXiv URL">Paper</a></h3>
 
 <p align="center">
-  <img src="docs/images/hello_v2/brick_sphere_0.png" width="13%" />
-  <img src="docs/images/hello_v2/brick_sphere_2.png" width="13%" />
-  <img src="docs/images/hello_v2/sofa_2.png" width="13%" />
-  <img src="docs/images/hello_v2/sofa_4.png" width="13%" />
-  <img src="docs/images/hello_v2/livingroom_rgb.png" width="13%" />
-  <img src="docs/images/hello_v2/livingroom_depth.png" width="13%" />
+  <a href="https://youtu.be/K9z8ut-H3kw">
+    <img src="https://img.youtube.com/vi/K9z8ut-H3kw/maxresdefault.jpg" alt="DancingThings video" width="98%">
+  </a>
 </p>
-
-See getting-started instructions for Infinigen-V2 in our [hosted documentation](https://infinigen.cs.princeton.edu/docs/latest/index.html)
-
-### Generate Articulated Sim Assets: Getting Started with Infinigen Articulated
 
 <p align="center">
-  <img src="docs/images/infinigen_articulated.gif" width="80%" />
+DancingThings is built on top of the <a href="https://github.com/princeton-vl/infinigen">Infinigen</a> indoor scenes.
+Infinigen's own README is kept at <a href="docs/README_infinigen.md">docs/README_infinigen.md</a>.
 </p>
 
-See Installation and Exporting-to-Simulators instructions on our [articulated-stable](https://github.com/princeton-vl/infinigen/blob/articulated-stable/README.md) version, or on [initial release](https://github.com/princeton-vl/infinigen/blob/articulated-initial/README.md) or [latest](docs/simulation/ExportingToSimulators.md)
 
-### Hello Room: Getting Started with Infinigen Indoors
-
-<p align="center">
-  <img src="docs/images/hello_room/dining_blender.png" width="19.5%" />
-  <img src="docs/images/hello_room/dining.png" width="19.5%" />
-  <img src="docs/images/hello_room/dining_depth.png" width="19.5%" />
-  <img src="docs/images/hello_room/dining_obj.png" width="19.5%" />
-</p>
-
-See Installation and Hello-Room instructions on our [indoors-stable](https://github.com/princeton-vl/infinigen/blob/indoors-stable/README.md) version, or on [initial release](https://github.com/princeton-vl/infinigen/blob/indoors-initial/README.md) or [latest](docs/HelloRoom.md)
-
-### Hello World: Getting Started with Infinigen Nature
-
-<p align="center">
-  <img src="docs/images/hello_world/Image0048_00_00.png" width="19.5%" />
-  <img src="docs/images/hello_world/Depth0048_00_00.png" width="19.5%" />
-  <img src="docs/images/hello_world/SurfaceNormal_0001_00_00.png" width="19.5%" />
-  <img src="docs/images/hello_world/InstanceSegmentation_0001_00_00.png" width="19.5%" />
-</p>
-
-See Installation and Hello-World instructions on our [nature-stable](https://github.com/princeton-vl/infinigen/blob/nature-stable/README.md) version, or on [initial release](https://github.com/princeton-vl/infinigen/blob/nature-initial/README.md) or [latest](docs/HelloWorld.md)
-
-## Papers
-
-If you use Infinigen in your work, please cite our academic papers:
-
-<h3 align="center"><a href="https://arxiv.org/pdf/2306.09310">Infinite Photorealistic Worlds using Procedural Generation</a></h3>
-<p align="center">
-<a href="http://araistrick.com/">Alexander Raistrick</a>*, 
-<a href="https://www.lahavlipson.com/">Lahav Lipson</a>*, 
-<a href="https://mazeyu.github.io/">Zeyu Ma</a>* (*equal contribution, alphabetical order) <br>
-<a href="https://www.cs.princeton.edu/~lm5483/">Lingjie Mei</a>, 
-<a href="https://www.cs.princeton.edu/~mingzhew">Mingzhe Wang</a>, 
-<a href="https://zuoym15.github.io/">Yiming Zuo</a>, 
-<a href="https://kkayan.com/">Karhan Kayan</a>, 
-<a href="https://hermera.github.io/">Hongyu Wen</a>, 
-<a href="https://pvl.cs.princeton.edu/people.html">Beining Han</a>, <br>
-<a href="https://pvl.cs.princeton.edu/people.html">Yihan Wang</a>, 
-<a href="http://www-personal.umich.edu/~alnewell/index.html">Alejandro Newell</a>, 
-<a href="https://heilaw.github.io/">Hei Law</a>, 
-<a href="https://imankgoyal.github.io/">Ankit Goyal</a>, 
-<a href="https://yangky11.github.io/">Kaiyu Yang</a>, 
-<a href="http://www.cs.princeton.edu/~jiadeng">Jia Deng</a><br>
-Conference on Computer Vision and Pattern Recognition (CVPR) 2023
-</p>
-
-</p>
-
+## Citation
+If you use our benchmark, data, or method in your work, please cite our paper:
 ```
-@inproceedings{infinigen2023infinite,
-  title={Infinite Photorealistic Worlds Using Procedural Generation},
-  author={Raistrick, Alexander and Lipson, Lahav and Ma, Zeyu and Mei, Lingjie and Wang, Mingzhe and Zuo, Yiming and Kayan, Karhan and Wen, Hongyu and Han, Beining and Wang, Yihan and Newell, Alejandro and Law, Hei and Goyal, Ankit and Yang, Kaiyu and Deng, Jia},
-  booktitle={Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition},
-  pages={12630--12641},
-  year={2023}
-}
-```
-
-<h3 align="center">
-  <a href="https://arxiv.org/abs/2406.11824">Infinigen Indoors: Photorealistic Indoor Scenes using Procedural Generation</a>
-</h3>
-<p align="center">
-  <a href="http://araistrick.com/">Alexander Raistrick</a>*, 
-  <a href="https://www.cs.princeton.edu/~lm5483/">Lingjie Mei</a>*, 
-  <a href="https://kkayan.com/">Karhan Kayan</a>*, (*equal contribution, random order) <br>
-  <a href="https://david-yan1.github.io/">David Yan</a>, 
-  <a href="https://zuoym15.github.io/">Yiming Zuo</a>, 
-  <a href="https://pvl.cs.princeton.edu/people.html">Beining Han</a>, 
-  <a href="https://hermera.github.io/">Hongyu Wen</a>, 
-  <a href="https://scholar.google.com/citations?user=q38OfTQAAAAJ&hl=en">Meenal Parakh</a>, <br>
-  <a href="https://stamatisalex.github.io/">Stamatis Alexandropoulos</a>, 
-  <a href="https://www.lahavlipson.com/">Lahav Lipson</a>, 
-  <a href="https://mazeyu.github.io/">Zeyu Ma</a>,
-  <a href="http://www.cs.princeton.edu/~jiadeng">Jia Deng</a><br>
-  Conference on Computer Vision and Pattern Recognition (CVPR) 2024
-</p>
-
-```
-@inproceedings{infinigen2024indoors,
-    author    = {Raistrick, Alexander and Mei, Lingjie and Kayan, Karhan and Yan, David and Zuo, Yiming and Han, Beining and Wen, Hongyu and Parakh, Meenal and Alexandropoulos, Stamatis and Lipson, Lahav and Ma, Zeyu and Deng, Jia},
-    title     = {Infinigen Indoors: Photorealistic Indoor Scenes using Procedural Generation},
-    booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
-    month     = {June},
-    year      = {2024},
-    pages     = {21783-21794}
-}
-```
-
-<h3 align="center">
-  <a href="https://arxiv.org/abs/2505.10755">Infinigen-Articulated: Procedural Generation of Articulated Simulation Assets</a>
-</h3>
-<p align="center">
-  <a href="https://abhihjoshi.github.io/"> Abhishek Joshi</a>,
-  <a href="https://beininghan.github.io/">Beining Han</a>,
-  <a href="https://pvl.cs.princeton.edu/people.html">Jack Nugent</a>,
-  <a href="https://pvl.cs.princeton.edu/people.html">Max Gonzalez Saez-Diez</a>,
-  <br>
-  <a href="https://zuoym15.github.io">Yiming Zuo</a>,
-  <a href="https://pvl.cs.princeton.edu/people.html">Jonathan Liu</a>,
-  <a href="https://hermera.github.io">Hongyu Wen</a>,
-  <a href=https://stamatisalex.github.io/>Stamatis Alexandropoulos</a>,
-  <a href="https://kkayan.com/">Karhan Kayan</a>,
-  <a href="https://pvl.cs.princeton.edu/people.html">Anna Calveri</a>,
-  <br>
-  <a href="https://pvl.cs.princeton.edu/people.html">Tao Sun</a>,
-  <a href="https://pvl.cs.princeton.edu/people.html">Gaowen Liu</a>,
-  <a href="https://www.mcgill.ca/civil/yi-shao">Yi Shao</a>,
-  <a href="http://araistrick.com">Alexander Raistrick</a>,
-  <a href="http://www.cs.princeton.edu/~jiadeng">Jia Deng</a>
-  <br>
-</p>
-
-```
-@misc{joshi2025articulated,
-      title={Procedural Generation of Articulated Simulation-Ready Assets}, 
-      author={Abhishek Joshi and Beining Han and Jack Nugent and Max Gonzalez Saez-Diez and Yiming Zuo and Jonathan Liu and Hongyu Wen and Stamatis Alexandropoulos and Karhan Kayan and Anna Calveri and Tao Sun and Gaowen Liu and Yi Shao and Alexander Raistrick and Jia Deng},
-      year={2025},
-      eprint={2505.10755},
-      archivePrefix={arXiv},
-      primaryClass={cs.RO},
-      url={https://arxiv.org/abs/2505.10755}, 
-}
-```
-
-<h3 align="center">
-  <a href="https://arxiv.org/abs/2604.26943">ProcFunc: Function-Oriented Abstractions for Procedural 3D Generation in Python</a>
-</h3>
-<p align="center">
-  <a href="http://araistrick.com/">Alexander Raistrick</a>, 
-  <a href="https://kkayan.com/">Karhan Kayan</a>, 
-  <a href="https://pvl.cs.princeton.edu/people.html">Jack Nugent</a>, 
-  <a href="https://david-yan1.github.io/">David Yan</a>, 
-  <a href="https://www.cs.princeton.edu/~lm5483/">Lingjie Mei</a>, 
-  <a href="https://scholar.google.com/citations?user=q38OfTQAAAAJ&hl=en">Meenal Parakh</a>, <br>
-  <a href="https://hermera.github.io/">Hongyu Wen</a>, 
-  <a href="https://pvl.cs.princeton.edu/people.html">Dylan Li</a>, 
-  <a href="https://zuoym15.github.io/">Yiming Zuo</a>, 
-  <a href="https://pvl.cs.princeton.edu/people.html">Erich Liang</a>, 
-  <a href="http://www.cs.princeton.edu/~jiadeng">Jia Deng</a><br>
-  arXiv 2026
-</p>
-
-```
-@misc{raistrick2026procfunc,
-      title={ProcFunc: Function-Oriented Abstractions for Procedural 3D Generation in Python}, 
-      author={Alexander Raistrick and Karhan Kayan and Jack Nugent and David Yan and Lingjie Mei and Meenal Parakh and Hongyu Wen and Dylan Li and Yiming Zuo and Erich Liang and Jia Deng},
+@misc{dancingthings,
+      title={DancingThings: Procedural Data Generation for Optical Flow with Spline-Based Deformation},
+      author={Stamatis Alexandropoulos and Karhan Kayan and Jia Deng},
       year={2026},
-      eprint={2604.26943},
+      eprint={TODO arXiv id},
       archivePrefix={arXiv},
       primaryClass={cs.CV},
-      url={https://arxiv.org/abs/2604.26943}, 
+      url={TODO arXiv URL},
 }
 ```
 
-## Documentation
+## Download the dataset
 
-- [Installation Guide](docs/Installation.md)
-- ["Hello World": Generate your first Infinigen-Nature scene](docs/HelloWorld.md)
-- ["Hello Room": Generate your first Infinigen-Indoors scene](docs/HelloRoom.md)
-- [Configuring Infinigen](docs/ConfiguringInfinigen.md)
-- [Configuring Cameras](docs/ConfiguringCameras.md)
-- [Downloading pre-generated data](docs/PreGeneratedData.md)
-- [Generating individual assets](docs/GeneratingIndividualAssets.md)
-- [Exporting to external fileformats (OBJ, OpenUSD, etc)](docs/ExportingToExternalFileFormats.md)
-- [Add external assets to indoor scenes](docs/StaticAssets.md)
-- [Extended ground-truth](docs/GroundTruthAnnotations.md)
-- [Implementing new materials & assets](docs/ImplementingAssets.md)
-- [Generating fluid simulations](docs/GeneratingFluidSimulations.md)
-- [Exporting to physics simulation](docs/ExportingToSimulators.md)
+A fixed DancingThings dataset of 7200 frames (72 scenes of 100 frames, 24 per cell: `closed`,
+`sky_onewall`, `sky_allwalls`) with RGB and per-pixel flow labels is available here:
+**[TODO dataset download link]**. To generate new scenes instead, follow the sections below.
 
-Please see our [project roadmap](https://infinigen.org/roadmap) and follow us at [https://twitter.com/PrincetonVL](https://twitter.com/PrincetonVL) for updates. 
+## Generate scenes
 
-## Contributing
+### 0. Install (once)
 
-We welcome contributions! You can contribute in many ways:
-- **Contribute code to this repository** - We welcome code contributions. More guidelines coming soon.
-- **Contribute procedural generators** - `infinigen/nodes/node_transpiler/dev_script.py` provides tools to convert artist-friendly [Blender Nodes](https://docs.blender.org/manual/en/2.79/render/blender_render/materials/nodes/introduction.html) into python code. Tutorials and guidelines coming soon.
-- **Contribute pre-generated data** - Anyone can contribute their computing power to create data and share it with the community. Please stay tuned for a repository of pre-generated data.
+DancingThings uses the Infinigen 1.0 scene pipeline (`infinigen_examples.generate_indoors`) and the
+OpenGL ground-truth tool `customgt`, so install with the "Legacy (1.0)" recipe from
+`docs/source/Installation.md` plus the `customgt` build flag.
 
-### Getting Help
+```bash
+git clone --recurse-submodules <this repository>
+cd <this repository>
+conda create -y -n infinigen python=3.11
+conda activate infinigen
+INFINIGEN_MINIMAL_INSTALL=False INFINIGEN_INSTALL_TERRAIN=True INFINIGEN_INSTALL_CUSTOMGT=True \
+  pip install -e ".[infinigen1]"
+```
 
-Please post this repository's Github Issues page for help. Please run your command with `--debug`, and let us know:
-- What is your computing setup, including OS version, CPU, RAM, GPU(s) and any drivers?
-- What version of the code are you using (link a commit hash), and what if any modifications have you made (new configs, code edits)
-- What exact command did you run?
-- What were the output logs of the command you ran? 
-    - If using `manage_jobs`, look in `outputs/MYJOB/MYSEED/logs/` to find the right one.
-    - What was the exact python error and stacktrace, if applicable?
+### 1. Download the HDRI set (once)
 
-### Acknowledgements
+DancingThings includes scenes with open rooms, where walls are deleted and the room opens to the
+sky. These are the categories `sky_onewall` (ceiling and one wall removed) and `sky_allwalls`
+(ceiling and all walls removed). To generate these scenes you need HDRI backgrounds. The sky
+cells use 299 Poly Haven sky panoramas (CC0): 278 day, 21 night.
 
-Infinigen wouldn't be possible without the fantastic work of the [Blender Foundation](https://www.blender.org/) and it's open-source contributors. Infinigen uses many open source projects, with special thanks to [Land-Lab](https://github.com/landlab/landlab), [BlenderProc](https://github.com/DLR-RM/BlenderProc) [Blender-FLIP-Fluids](https://github.com/rlguy/Blender-FLIP-Fluids) and [Blender-Differential-Growth](https://github.com/inca/blender-differential-growth).
+```bash
+python infinigen_examples/dancing_things/hdri/get_hdri_all.py $DT_DATA
+```
 
-We thank [Thomas Kole](https://blenderartists.org/u/ThomasKole) for providing procedural clouds.
+This creates `$DT_DATA/hdri_day_all` and `$DT_DATA/hdri_night` (8.6 GB in total).
 
-We learned tremendously from online tutorials of 
-[Andrew Price](https://www.youtube.com/channel/UCOKHwx1VCdgnxwbjyb9Iu1g),
-[Artisans of Vaul](https://www.youtube.com/@ArtisansofVaul),
-[Bad Normals](https://www.youtube.com/@BadNormals),
-[Blender Tutorial Channel](https://www.youtube.com/@BlenderTutorialChannel),
-[blenderbitesize](https://www.youtube.com/@blenderbitesize),
-[Blendini](http://www.youtube.com/watch?v=sHr8LjfX09c),
-[Bradley Animation](https://www.youtube.com/@bradleyanimation120),
-[CGCookie](https://www.youtube.com/watch?v=lPAYX8z9i8M),
-[CGRogue](https://www.youtube.com/@PixelicaCG),
-[Creative Shrimp](https://www.youtube.com/@CreativeShrimp),
-[CrowdRender](https://www.youtube.com/@Crowdrender),
-[Dr. Blender](https://www.youtube.com/@DrBlender),
-[HEY Pictures](https://www.youtube.com/channel/UCo5rv1z-PPrCh-C7OvO2VAA),
-[Ian Hubert](https://www.youtube.com/@IanHubert2),
-[Kev Binge](https://www.youtube.com/@KevBinge),
-[Lance Phan](https://www.youtube.com/@LancePhan),
-[MaxEdge](https://www.youtube.com/@MaxEdge420),
-[Mr. Cheebs](https://www.youtube.com/@MrCheebs),
-[PixelicaCG](https://www.youtube.com/@PixelicaCG),
-[Polyfjord](https://www.youtube.com/@Polyfjord),
-[Robbie Tilton](https://www.youtube.com/@RobbieTilton),
-[Ryan King Art](https://www.youtube.com/@RyanKingArt),
-[Sam Bowman](https://www.youtube.com/@snow_mamba) and
-[yogigraphics](https://www.youtube.com/@yojigraphics).
-These tutorials provided procedural generators for our early experimentation and served as inspiration for our own implementations in the official release of Infinigen. They are acknowledged in file header comments where applicable. 
+### 2. Generate a scene
 
-Infinigen has evolved significantly since the version described in our CVPR paper. It now features some procedural code obtained from the internet under CC-0 licenses, which are marked with code comments where applicable - no such code was present in the system for the CVPR version.
+DancingThings is built upon the existing [Infinigen](https://github.com/princeton-vl/infinigen) indoor scenes. Following the Infinigen's generation pipeline,  `manage_jobs.py` runs every
+stage of every scene: coarse layout, populate (motion, deformation, textures, sky), mesh export,
+flow ground truth, RGB render, masks and the flow labels.
+
+```bash
+OUT=/path/to/scenes
+
+python -m infinigen.datagen.manage_jobs --output_folder $OUT --num_scenes 30 \
+  --pipeline_configs local_64GB.gin monocular_video.gin rgb_flow_gt.gin dancing_things.gin \
+  --pipeline_overrides get_cmd.driver_script=infinigen_examples.generate_indoors \
+      iterate_scene_tasks.frame_range=[1,100] iterate_scene_tasks.n_camera_rigs=1 \
+  --configs fast_solve singleroom monocular rrt_cam_indoors dynamic_indoors disable/excluded_assets dancing_things \
+  -p camera.spawn_camera_rigs.n_camera_rigs=1 compose_indoors.terrain_enabled=0 \
+     restrict_solving.solve_max_rooms=1 compose_indoors.restrict_single_supported_roomtype=True \
+     configure_blender.motion_blur=True configure_blender.motion_blur_shutter=0.30 \
+     execute_tasks.frame_range=[1,100] execute_tasks.camera_id=[0,0] \
+     sky.hdri_dir="'$DT_DATA/hdri_day_all'" sky.hdri_night_dir="'$DT_DATA/hdri_night'"
+```
+
+DancingThings has three types of scenes:
+
+- `closed`: closed rooms, like the Infinigen indoor rooms, with the assets moving and deforming
+  following the settings in `dancing_things.gin`.
+- `sky_onewall`: open rooms with one wall and the ceiling removed.
+- `sky_allwalls`: open rooms with all walls and the ceiling removed.
+
+The two open types need the HDRI backgrounds from section 1 (the two `sky.*` overrides are
+ignored by `closed`). `--num_scenes` sets how many scenes to generate. By default the command
+generates all three types in turn, so 30 scenes give 10 of each. To generate one type only,
+append its name to `--configs`. For example, 12 open rooms with one wall removed:
+
+```bash
+python -m infinigen.datagen.manage_jobs --output_folder $OUT --num_scenes 12 \
+  --pipeline_configs local_64GB.gin monocular_video.gin rgb_flow_gt.gin dancing_things.gin \
+  --pipeline_overrides get_cmd.driver_script=infinigen_examples.generate_indoors \
+      iterate_scene_tasks.frame_range=[1,100] iterate_scene_tasks.n_camera_rigs=1 \
+  --configs fast_solve singleroom monocular rrt_cam_indoors dynamic_indoors disable/excluded_assets dancing_things sky_onewall \
+  -p camera.spawn_camera_rigs.n_camera_rigs=1 compose_indoors.terrain_enabled=0 \
+     restrict_solving.solve_max_rooms=1 compose_indoors.restrict_single_supported_roomtype=True \
+     configure_blender.motion_blur=True configure_blender.motion_blur_shutter=0.30 \
+     execute_tasks.frame_range=[1,100] execute_tasks.camera_id=[0,0] \
+     sky.hdri_dir="'$DT_DATA/hdri_day_all'" sky.hdri_night_dir="'$DT_DATA/hdri_night'"
+```
+
+Notes:
+
+- Motion blur is per scene (sharp or its own shutter), assigned once over the run's seed list and
+  stored in `$OUT/shutter_table.json`, which the queue writes on the first run and reuses after.
+- Output per scene: `frames/Image` (RGB), `frames/Flow3D`, `frames/Flow3DMask`,
+  `frames/MaskedFlow2D`, `frames/DenseFlow2D`.
+
+### 3. Generate one asset and deform it
+
+Infinigen's asset script builds a single object. With `--configs dancing_things` the object is
+also deformed with the same space-time lattice deformation the scenes use and textured like a
+scene mover.
+
+```bash
+# one deformed, textured chair, saved as a .blend
+python -m infinigen_examples.generate_individual_assets -f ChairFactory -n 1 -s \
+  --configs dancing_things --no_ground -o /path/to/assets
+```
+
+Play the animation in Blender, or render it with the usual Blender command line.
+
+## Acknowledgements
+
+DancingThings is built on top of [Infinigen](https://github.com/princeton-vl/infinigen) and its indoor
+scene generator; the code in this repository is a fork of it.
+The bump shader added to every procedural material is copied from
+[SimpleProc](https://github.com/princeton-vl/SimpleProc) (Zeyu Ma, BSD 3-Clause) with two
+changes, and the pattern recipe of the v2 materials follows SimpleProc's; see the header of
+`textures.py`. Sky panoramas are from [Poly Haven](https://polyhaven.com) (CC0).

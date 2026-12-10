@@ -3,6 +3,7 @@
 
 # Authors:
 # - Karhan Kayan: Eevee rendering implementation
+# - Stamatis Alexandropoulos: DancingThings data generation
 
 import json
 import logging
@@ -112,9 +113,14 @@ def render_eevee(
     motion_blur_shutter: float | None = None,
     displacement_mode: DisplacementMode = DisplacementMode.DISPLACEMENT_AND_BUMP,
     allow_gt_types: bool = False,
+    isolate: bool = True,
     **parameters: Unpack[RenderEeveeParams],
 ) -> dict[ExportType, list[Path]]:
-    """Render using Eevee with multiple passes"""
+    """Render using Eevee with multiple passes
+
+    isolate: hide every scene object that is not in `objects` / `lights` for the render.  False renders the
+    scene as it is (DancingThings: lights, parents and non-mesh objects stay visible).
+    """
 
     render_passes = [ensure_path_placeholders(rp) for rp in render_passes]
     unsupported = [rp for rp in render_passes if rp.type in EEVEE_UNSUPPORTED_TYPES]
@@ -198,7 +204,8 @@ def render_eevee(
         return {}
 
     context = Suppress() if logger.getEffectiveLevel() > logging.INFO else nullcontext()
-    with isolate_render_objects(objects, lights), context:
+    isolation = isolate_render_objects(objects, lights) if isolate else nullcontext()
+    with isolation, context:
         bpy.ops.render.render(animation=True)
 
     frame_start = bpy.context.scene.frame_start
@@ -233,6 +240,7 @@ def render_eevee_ground_truth(
     depth_of_field_fstop: float | None = None,
     motion_blur_shutter: float | None = None,
     displacement_mode: DisplacementMode = DisplacementMode.DISPLACEMENT_AND_BUMP,
+    isolate: bool = True,
     **parameters: Unpack[RenderEeveeParams],
 ) -> dict[ExportType, list[Path]]:
     with override_shading_for_gt(objects):
@@ -251,5 +259,6 @@ def render_eevee_ground_truth(
             motion_blur_shutter=motion_blur_shutter,
             displacement_mode=displacement_mode,
             allow_gt_types=True,
+            isolate=isolate,
             **parameters,
         )

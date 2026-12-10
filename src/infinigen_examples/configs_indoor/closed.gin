@@ -1,0 +1,5 @@
+execute_tasks.simpleproc_style_textures = True
+simpleproc_style_textures.surfaces = ("wall", "floor", "ceiling")
+simpleproc_style_textures.wall_p = 1.0
+simpleproc_style_textures_v2.sat = (0.40, 0.90)
+simpleproc_style_textures_v2.fine_c = (0.10, 0.20)

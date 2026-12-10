@@ -1,0 +1,14 @@
+include 'configs_indoor/closed.gin'
+execute_tasks.sky = True
+sky.mode = "hdri"
+sky.radius = 2000.0
+sky.open_p = 1.0
+sky.target = 0.20
+sky.maxopen = 2
+sky.force = "ceiling+wall"
+sky.hdri_scale = (0.4, 2.5)
+sky.hdri_cap = 20.0
+sky.night_p = 0.05
+sky.mirror = True
+sky.mirror_margin_deg = 8.0
+sky.ground = False

@@ -2,6 +2,7 @@
 # This source code is licensed under the BSD 3-Clause license found in the LICENSE file in the root directory of this source tree.
 
 # Authors: Lingjie Mei
+# - Stamatis Alexandropoulos: DancingThings additions
 
 from infinigen.assets.materials.ceramic import tile
 
@@ -13,6 +14,6 @@ __all__ = ["HexagonWoodTile"]
 class HexagonWoodTile:
     def generate(self):
         shader_func = shader_wood
-        return tile.Tile().generate(shader_func, "hexagon")
+        return tile.Tile().generate(shader_func=shader_func, shape="hexagon")
 
     __call__ = generate

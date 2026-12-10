@@ -2,6 +2,8 @@
 # This source code is licensed under the BSD 3-Clause license found in the LICENSE file in the root directory of this source tree.
 
 # Authors: Meenal Parakh
+#- Stamatis Alexandropoulos: modification to stick in the deforming surface
+
 # Acknowledgement: This file draws inspiration from following sources:
 
 # https://www.youtube.com/watch?v=l0whu3494_c by Ryan King Art
@@ -25,6 +27,15 @@ __all__ = ["Scratches"]
 logger = logging.getLogger(__name__)
 
 
+def _uv_socket(nw: NodeWrangler):
+    uv = nw.new_node(Nodes.UVMap)
+    try:
+        uv.uv_map = "SYNC_UV"
+    except Exception:
+        pass
+    return uv.outputs.get("UV")
+
+
 def get_scratch_params():
     return {
         "angle1": uniform(10.0, 80.0),
@@ -46,9 +57,8 @@ def scratch_shader(
     scratch_mask_noise=10.0,
     scratch_depth=0.1,
 ):
-    # Code generated using version 2.6.5 of the node_transpiler
-
-    texture_coordinate_1 = nw.new_node(Nodes.TextureCoord)
+    # UV-based coordinate source (replaces TextureCoord.Object)
+    uv = _uv_socket(nw)
 
     n_angle1 = nw.new_node(Nodes.Value)
     n_angle1.outputs[0].default_value = angle1
@@ -72,11 +82,7 @@ def scratch_shader(
 
     mapping_1 = nw.new_node(
         Nodes.Mapping,
-        input_kwargs={
-            "Vector": texture_coordinate_1.outputs["Object"],
-            "Rotation": combine_xyz,
-            "Scale": (25.0000, 1.0000, 1.0000),
-        },
+        input_kwargs={"Vector": uv, "Rotation": combine_xyz, "Scale": (25.0, 1.0, 1.0)},
         attrs={"vector_type": "TEXTURE"},
     )
 
@@ -85,21 +91,18 @@ def scratch_shader(
         input_kwargs={
             "Vector": mapping_1,
             "Scale": n_scratch_scale,
-            "Detail": 15.0000,
-            "Roughness": 0.0000,
-            "Distortion": 22.8000,
+            "Detail": 15.0,
+            "Roughness": 0.0,
+            "Distortion": 22.8,
         },
+        attrs={"noise_dimensions": "2D"},
     )
 
     combine_xyz_1 = nw.new_node(Nodes.CombineXYZ, input_kwargs={"Y": n_angle2})
 
     mapping_2 = nw.new_node(
         Nodes.Mapping,
-        input_kwargs={
-            "Vector": texture_coordinate_1.outputs["Object"],
-            "Rotation": combine_xyz_1,
-            "Scale": (25.0000, 1.0000, 1.0000),
-        },
+        input_kwargs={"Vector": uv, "Rotation": combine_xyz_1, "Scale": (25.0, 1.0, 1.0)},
         attrs={"vector_type": "TEXTURE"},
     )
 
@@ -108,10 +111,11 @@ def scratch_shader(
         input_kwargs={
             "Vector": mapping_2,
             "Scale": n_scratch_scale,
-            "Detail": 15.0000,
-            "Roughness": 0.0000,
-            "Distortion": 22.8000,
+            "Detail": 15.0,
+            "Roughness": 0.0,
+            "Distortion": 22.8,
         },
+        attrs={"noise_dimensions": "2D"},
     )
 
     add = nw.new_node(
@@ -124,10 +128,7 @@ def scratch_shader(
 
     mapping_3 = nw.new_node(
         Nodes.Mapping,
-        input_kwargs={
-            "Vector": texture_coordinate_1.outputs["Object"],
-            "Rotation": (0.1588, -0.5742, 0.1920),
-        },
+        input_kwargs={"Vector": uv, "Rotation": (0.1588, -0.5742, 0.1920)},
         attrs={"vector_type": "TEXTURE"},
     )
 
@@ -136,8 +137,9 @@ def scratch_shader(
         input_kwargs={
             "Vector": mapping_3,
             "Scale": n_scratch_mask_noise,
-            "Detail": 1.0000,
+            "Detail": 1.0,
         },
+        attrs={"noise_dimensions": "2D"},
     )
 
     color_ramp_2 = nw.new_node(
@@ -238,6 +240,23 @@ class Scratches:
                 )
 
             nw_bsdf.label = MARKER_LABEL
+
+        try:
+            from infinigen.assets.composition.material_sync import (
+                retarget_materials_on_object_to_uv,
+            )
+
+            retarget_materials_on_object_to_uv(
+                obj,
+                ensure_uv=True,
+                unwrap_if_missing_uv=True,
+                tiles_safe_3d=True,
+                aggressive_texcoord_rewire=True,
+                rewire_newgeo_position=True,
+                force_coord_proxy=True,
+            )
+        except Exception:
+            pass
 
     def apply(self, obj=None):
         if not isinstance(obj, Iterable):
