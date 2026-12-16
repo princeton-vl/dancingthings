@@ -2,6 +2,8 @@
 # This source code is licensed under the BSD 3-Clause license found in the LICENSE file in the root directory of this source tree.
 
 # Authors:
+# - Stamatis Alexandropoulos: DancingThings opengl, masks, optimize tasks
+# - Karhan Kayan: Eevee rendering
 # - Alex Raistrick: refactor, local rendering, video rendering
 # - Lahav Lipson: stereo version, local rendering
 # - David Yan: export integration
@@ -410,9 +412,13 @@ def queue_render(
     **submit_kwargs,
 ):
     input_suffix = get_suffix(input_indices)
-    output_suffix = get_suffix(output_indices)
 
-    output_folder = Path(f"{folder}/frames{output_suffix}")
+    # Use suffix without frame number for folder name to avoid creating separate folders per frame
+    from infinigen.tools.suffixes import get_suffix_without_frame
+
+    output_suffix_folder = get_suffix_without_frame(output_indices)
+
+    output_folder = Path(f"{folder}/frames{output_suffix_folder}")
 
     input_folder_priority_options = [
         f"fine{input_suffix}",
@@ -441,6 +447,75 @@ def queue_render(
         )
         + f"""
         render.render_image_func=@{render_type}/render_image
+        LOG_DIR='{folder / "logs"}'
+    """.split("\n")
+        + overrides
+    )
+
+    with (folder / "run_pipeline.sh").open("a") as f:
+        f.write(f"{' '.join(' '.join(cmd).split())}\n\n")
+
+    res = submit_cmd(
+        cmd,
+        folder=folder,
+        name=name,
+        slurm_exclude=nodes_with_gpus(*exclude_gpus),
+        **submit_kwargs,
+    )
+    return res, output_folder
+
+
+@gin.configurable
+def queue_render_eevee(
+    submit_cmd,
+    folder,
+    name,
+    seed,
+    render_type,
+    configs,
+    taskname=None,
+    overrides=[],
+    exclude_gpus=[],
+    input_indices=None,
+    output_indices=None,
+    **submit_kwargs,
+):
+    input_suffix = get_suffix(input_indices)
+
+    # Use suffix without frame number for folder name to avoid creating separate folders per frame
+    from infinigen.tools.suffixes import get_suffix_without_frame
+
+    output_suffix_folder = get_suffix_without_frame(output_indices)
+
+    output_folder = Path(f"{folder}/frames{output_suffix_folder}")
+
+    input_folder_priority_options = [
+        f"fine{input_suffix}",
+        "fine",
+        f"coarse{input_suffix}",
+        "coarse",
+    ]
+
+    for option in input_folder_priority_options:
+        input_folder = f"{folder}/{option}"
+        if (Path(input_folder) / "scene.blend").exists():
+            break
+    else:
+        logger.warning(
+            f"No scene.blend found in {input_folder} for any of {input_folder_priority_options}"
+        )
+
+    cmd = (
+        get_cmd(
+            seed,
+            "render_eevee",
+            configs,
+            taskname,
+            input_folder=input_folder,
+            output_folder=f"{output_folder}",
+        )
+        + f"""
+        render_eevee.render_type='{render_type}'
         LOG_DIR='{folder / "logs"}'
     """.split("\n")
         + overrides
@@ -542,6 +617,7 @@ def queue_opengl(
     output_indices=None,
     reuse_subcams=True,
     gt_testing=False,
+    flow3d_depth_only=False,
     **submit_kwargs,
 ):
     if (output_indices["subcam"] > 0) and reuse_subcams:
@@ -551,7 +627,7 @@ def queue_opengl(
 
     input_folder = (
         Path(folder) / f"savemesh{output_suffix}"
-    )  # OUTPUT SUFFIX IS CORRECT HERE. I know its weird. But input suffix really means 'prev tier of the pipeline
+    )
     # dst_output_indices = dict(output_indices)
     start_frame, end_frame = output_indices["frame"], output_indices["last_cam_frame"]
 
@@ -586,45 +662,58 @@ def queue_opengl(
         lines.append(
             f"{sys.executable} {infinigen.module_parent_path() / 'infinigen/tools/process_static_meshes.py'} {input_folder} {point_trajectory_src_frame}"
         )
-        lines += [
-            f"{CUSTOMGT_PATH} --input_dir {input_folder} --dst_input_dir {input_folder} "
-            f"--frame {frame_idx} --dst_frame {frame_idx + 1} --output_dir {output_folder} "
-            for frame_idx in range(start_frame, end_frame + 1)
-        ]
-        # point trajectory
-        lines += [
-            f"{CUSTOMGT_PATH} --input_dir {input_folder} --dst_input_dir {input_folder} "
-            f"--frame {point_trajectory_src_frame} --dst_frame {frame_idx} --flow_only 1 --flow_type 2 --output_dir {output_folder} "
-            for frame_idx in range(start_frame, end_frame + 1)
-        ]
+        if flow3d_depth_only:
+            lines += [
+                f"{CUSTOMGT_PATH} --input_dir {input_folder} --dst_input_dir {input_folder} "
+                f"--frame {frame_idx} --dst_frame {frame_idx + 1} --flow_only 1 --output_dir {output_folder} "
+                for frame_idx in range(start_frame, end_frame + 1)
+            ]
+            lines += [
+                f"{CUSTOMGT_PATH} --input_dir {input_folder} --dst_input_dir {input_folder} "
+                f"--frame {frame_idx} --dst_frame {frame_idx} --depth_only 1 --output_dir {output_folder} "
+                for frame_idx in range(start_frame, end_frame + 2)
+            ]
+        else:
+            lines += [
+                f"{CUSTOMGT_PATH} --input_dir {input_folder} --dst_input_dir {input_folder} "
+                f"--frame {frame_idx} --dst_frame {frame_idx + 1} --output_dir {output_folder} "
+                for frame_idx in range(start_frame, end_frame + 1)
+            ]
+            # point trajectory
+            lines += [
+                f"{CUSTOMGT_PATH} --input_dir {input_folder} --dst_input_dir {input_folder} "
+                f"--frame {point_trajectory_src_frame} --dst_frame {frame_idx} --flow_only 1 --flow_type 2 --output_dir {output_folder} "
+                for frame_idx in range(start_frame, end_frame + 1)
+            ]
 
-        # depth of block end frame
-        lines += [
-            f"{CUSTOMGT_PATH} --input_dir {input_folder} --dst_input_dir {input_folder} "
-            f"--frame {end_frame + 1} --dst_frame {end_frame + 1} --depth_only 1 --output_dir {output_folder} "
-        ]
-        # depth of point trajectory source frame
-        lines += [
-            f"{CUSTOMGT_PATH} --input_dir {input_folder} --dst_input_dir {input_folder} "
-            f"--frame {point_trajectory_src_frame} --dst_frame {point_trajectory_src_frame} --depth_only 1 --output_dir {output_folder} "
-        ]
+            # depth of block end frame
+            lines += [
+                f"{CUSTOMGT_PATH} --input_dir {input_folder} --dst_input_dir {input_folder} "
+                f"--frame {end_frame + 1} --dst_frame {end_frame + 1} --depth_only 1 --output_dir {output_folder} "
+            ]
+            # depth of point trajectory source frame
+            lines += [
+                f"{CUSTOMGT_PATH} --input_dir {input_folder} --dst_input_dir {input_folder} "
+                f"--frame {point_trajectory_src_frame} --dst_frame {point_trajectory_src_frame} --depth_only 1 --output_dir {output_folder} "
+            ]
 
-        lines.append(
-            f"{sys.executable} {infinigen.module_parent_path() / 'infinigen/tools/compress_masks.py'} {output_folder}"
-        )
-        lines.append(
-            f"{sys.executable} {infinigen.module_parent_path() / 'infinigen/tools/compute_occlusion_masks.py'} {output_folder} {point_trajectory_src_frame}"
-        )
+            lines.append(
+                f"{sys.executable} {infinigen.module_parent_path() / 'infinigen/tools/compress_masks.py'} {output_folder}"
+            )
+            lines.append(
+                f"{sys.executable} {infinigen.module_parent_path() / 'infinigen/tools/compute_occlusion_masks.py'} {output_folder} {point_trajectory_src_frame}"
+            )
 
-        lines.append(
-            f"{sys.executable} {infinigen.module_parent_path() / 'infinigen/tools/compress_masks.py'} {output_folder}"
-        )
+            lines.append(
+                f"{sys.executable} {infinigen.module_parent_path() / 'infinigen/tools/compress_masks.py'} {output_folder}"
+            )
 
         lines.append(
             f'{sys.executable} -c "from infinigen.tools.datarelease_toolkit import reorganize_old_framesfolder; '
             f'reorganize_old_framesfolder({repr(str(output_folder))})"'
         )
         lines.append(f"touch {folder}/logs/FINISH_{taskname}")
+        lines.append(f"rm -rf {folder}/savemesh{output_suffix}")
 
         for line in lines:
             line = re.sub("( \([A-Za-z0-9]+\))", "", line)
@@ -643,3 +732,178 @@ def queue_opengl(
         **submit_kwargs,
     )
     return res, output_folder
+
+
+@gin.configurable
+def queue_compute_masks(
+    submit_cmd,
+    folder,
+    name,
+    seed,
+    configs,
+    taskname=None,
+    overrides=[],
+    exclude_gpus=[],
+    input_indices=None,
+    output_indices=None,
+    **submit_kwargs,
+):
+    frames_folder = Path(folder) / "frames"
+
+    compute_masks_script = (
+        infinigen.module_parent_path() / "infinigen/tools/compute_occlusion_masks.py"
+    )
+
+    tmp_script = Path(folder) / "tmp" / f"compute_masks_{uuid4().hex}.sh"
+    tmp_script.parent.mkdir(exist_ok=True)
+    with tmp_script.open("w") as f:
+        lines = [
+            "set -e",
+            f"{sys.executable} {compute_masks_script} {frames_folder}",
+            f"touch {folder}/logs/FINISH_{taskname}",
+        ]
+        for line in lines:
+            f.write(line + "\n")
+
+    cmd = f"bash {tmp_script}".split()
+
+    with (folder / "run_pipeline.sh").open("a") as f:
+        f.write(f"{' '.join(cmd)}\n\n")
+
+    res = submit_cmd(
+        cmd,
+        folder=folder,
+        name=name,
+        **submit_kwargs,
+    )
+    return res, frames_folder
+
+
+@gin.configurable
+def queue_compute_masked_flow2d(
+    submit_cmd,
+    folder,
+    name,
+    seed,
+    configs,
+    taskname=None,
+    overrides=[],
+    exclude_gpus=[],
+    input_indices=None,
+    output_indices=None,
+    **submit_kwargs,
+):
+    frames_folder = Path(folder) / "frames"
+
+    script = infinigen.module_parent_path() / "infinigen/tools/compute_masked_flow2d.py"
+
+    tmp_script = Path(folder) / "tmp" / f"compute_masked_flow2d_{uuid4().hex}.sh"
+    tmp_script.parent.mkdir(exist_ok=True)
+    with tmp_script.open("w") as f:
+        lines = [
+            "set -e",
+            f"{sys.executable} {script} {frames_folder}",
+            f"rm -rf {frames_folder}/Depth",
+            f"touch {folder}/logs/FINISH_{taskname}",
+        ]
+        for line in lines:
+            f.write(line + "\n")
+
+    cmd = f"bash {tmp_script}".split()
+
+    with (folder / "run_pipeline.sh").open("a") as f:
+        f.write(f"{' '.join(cmd)}\n\n")
+
+    res = submit_cmd(
+        cmd,
+        folder=folder,
+        name=name,
+        **submit_kwargs,
+    )
+    return res, frames_folder
+
+
+@gin.configurable
+def queue_optimize_gt(
+    submit_cmd,
+    folder,
+    name,
+    seed,
+    configs,
+    taskname=None,
+    overrides=[],
+    exclude_gpus=[],
+    input_indices=None,
+    output_indices=None,
+    **submit_kwargs,
+):
+    output_suffix = get_suffix(output_indices)
+    frames_folder = Path(folder) / f"frames{output_suffix}"
+
+    tmp_script = Path(folder) / "tmp" / f"optimize_gt_{uuid4().hex}.sh"
+    tmp_script.parent.mkdir(exist_ok=True)
+    with tmp_script.open("w") as f:
+        lines = [
+            "set -e",
+            (
+                f"{sys.executable} -c "
+                f"\"from infinigen.tools.datarelease_toolkit import optimize_groundtruth_filesize; "
+                f"from pathlib import Path; optimize_groundtruth_filesize(Path('{folder}'))\""
+            ),
+            f"touch {folder}/logs/FINISH_{taskname}",
+        ]
+        for line in lines:
+            f.write(line + "\n")
+
+    cmd = f"bash {tmp_script}".split()
+
+    with (folder / "run_pipeline.sh").open("a") as f:
+        f.write(f"{' '.join(cmd)}\n\n")
+
+    res = submit_cmd(
+        cmd,
+        folder=folder,
+        name=name,
+        **submit_kwargs,
+    )
+    return res, frames_folder
+
+
+@gin.configurable
+def queue_delete_fine_blend(
+    submit_cmd,
+    folder,
+    name,
+    seed,
+    configs,
+    taskname=None,
+    overrides=[],
+    exclude_gpus=[],
+    input_indices=None,
+    output_indices=None,
+    **submit_kwargs,
+):
+    fine_folder = Path(folder) / "fine"
+    tmp_script = Path(folder) / "tmp" / f"delete_fine_blend_{uuid4().hex}.sh"
+    tmp_script.parent.mkdir(exist_ok=True)
+    with tmp_script.open("w") as f:
+        lines = [
+            "set -e",
+            f"rm -f {fine_folder}/scene.blend {fine_folder}/scene.blend1",
+            f"touch {folder}/logs/FINISH_{taskname}",
+        ]
+        for line in lines:
+            f.write(line + "\n")
+
+    cmd = f"bash {tmp_script}".split()
+
+    with (folder / "run_pipeline.sh").open("a") as f:
+        f.write(f"{' '.join(cmd)}\n\n")
+
+    res = submit_cmd(
+        cmd,
+        folder=folder,
+        name=name,
+        **submit_kwargs,
+    )
+    return res, fine_folder

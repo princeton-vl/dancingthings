@@ -2,6 +2,8 @@
 # This source code is licensed under the BSD 3-Clause license found in the LICENSE file in the root directory of this source tree.
 
 # Authors: Lingjie Mei
+# - Stamatis Alexandropoulos: densify the rug for deformation
+
 import bpy
 import numpy as np
 from numpy.random import uniform
@@ -55,6 +57,11 @@ class RugFactory(AssetFactory):
                     bpy.ops.mesh.edge_face_add()
                 obj.scale = self.length / 2, self.width / 2, 1
                 butil.apply_transform(obj, True)
+        # Densify the surface so deformations (SPD) bend it smoothly
+        with butil.ViewportMode(obj, "EDIT"):
+            bpy.ops.mesh.select_all(action="SELECT")
+            bpy.ops.mesh.poke()
+            bpy.ops.mesh.subdivide(number_cuts=15)
         return obj
 
     def create_placeholder(self, **kwargs) -> bpy.types.Object:

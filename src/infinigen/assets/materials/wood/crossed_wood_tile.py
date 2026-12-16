@@ -3,6 +3,8 @@
 
 
 # Authors: Lingjie Mei
+# - Stamatis Alexandropoulos: DancingThings additions
+
 from infinigen.assets.materials.ceramic import tile
 
 from .wood import shader_wood
@@ -13,7 +15,7 @@ __all__ = ["CrossedWoodTile"]
 class CrossedWoodTile:
     def generate(self):
         shader_func = shader_wood
-        return tile.Tile().generate(shader_func, "crossed")
+        return tile.Tile().generate(shader_func=shader_func, shape="crossed")
 
     __call__ = generate
     # def make_sphere():e

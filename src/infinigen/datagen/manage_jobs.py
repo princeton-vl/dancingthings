@@ -2,6 +2,7 @@
 # This source code is licensed under the BSD 3-Clause license found in the LICENSE file in the root directory of this source tree.
 
 # Authors:
+# - Stamatis Alexandropoulos: DancingThings additions
 # - Alex Raistrick: refactor, local rendering, video rendering
 # - Lahav Lipson: stereo version, local rendering
 # - Hei Law: initial version
@@ -10,6 +11,7 @@
 import argparse
 import importlib
 import itertools
+import json
 import logging
 import math
 import os
@@ -126,6 +128,7 @@ def slurm_submit_cmd(
     slurm_nodelist=None,
     slurm_partition=None,
     slurm_exclude: list = None,
+    slurm_node_exclude: list = None,
     slurm_niceness=None,
     **_,
 ):
@@ -141,6 +144,8 @@ def slurm_submit_cmd(
     )
 
     exclude = get_slurm_banned_nodes()
+    if slurm_node_exclude is not None:
+        exclude += slurm_node_exclude
     if slurm_exclude is not None:
         exclude += slurm_exclude
     if len(exclude):
@@ -186,6 +191,7 @@ def slurm_submit_cmd(
             "Callable with submit_cmd is deprecated, please submit a commandline string"
         )
 
+    wait = 60
     while True:
         try:
             render_fn = submitit.helpers.CommandFunction(cmd)
@@ -193,7 +199,8 @@ def slurm_submit_cmd(
         except submitit.core.utils.FailedJobError as e:
             current_time_str = datetime.now().strftime("%m/%d %I:%M%p")
             print(f"[{current_time_str}] Job submission failed with error:\n{e}")
-            time.sleep(60)
+            time.sleep(wait)
+            wait = min(wait * 2, 1800)
 
 
 @gin.configurable
@@ -325,6 +332,36 @@ def sample_scene_spec(
         configs = [configs]
 
     return {"all_done": SceneState.NotDone, "seed": seed, "configs": configs}
+
+
+def setup_shutter_table(args, all_scenes):
+    """DancingThings: fix each scene's motion blur once per seed list (make_shutter_table.py rule).
+
+    --shutter_table PATH: built from this run's seed list if PATH does not exist, else reused (all the
+    seed must be in it).  Passed to the scene jobs as render_eevee.shutter_table.
+    """
+    if args.shutter_table is None:
+        if "dancing_things" not in (args.configs or []):
+            return
+        args.shutter_table = args.output_folder / "shutter_table.json"
+
+    from infinigen_examples.dancing_things import make_shutter_table
+
+    path = args.shutter_table.resolve()
+    seeds = [str(s["seed"]) for s in all_scenes]
+    if path.exists():
+        table = json.load(path.open())["table"]
+        missing = [s for s in seeds if s not in table]
+        if missing:
+            raise ValueError(
+                f"--shutter_table {path} has no entry for seeds {missing}; "
+                "a table is made once per seed list, give a new path for a new list"
+            )
+        logger.info(f"Reusing shutter table {path} for {len(seeds)} seeds")
+    else:
+        make_shutter_table.write_table(path, seeds)
+        logger.info(f"Wrote shutter table {path} for {len(seeds)} seeds")
+    args.overrides.append(f"render_eevee.shutter_table='{path}'")
 
 
 @gin.configurable
@@ -763,6 +800,7 @@ def main(args, shuffle=True, wandb_project="render", upload_commandfile_method=N
         upload(command_path, upload_util.get_upload_destfolder(args.output_folder))
 
     all_scenes = init_db(args)
+    setup_shutter_table(args, all_scenes)
     scene_name = args.output_folder.parts[-1]
 
     if args.cleanup != all:
@@ -817,7 +855,7 @@ def main(args, shuffle=True, wandb_project="render", upload_commandfile_method=N
 
         print_stats_block(args.output_folder, start_time, log_stats)
 
-        time.sleep(2)
+        time.sleep(30)
 
     any_crashed = any(j.get("any_fatal_crash", False) for j in all_scenes)
     sys.exit(1 if any_crashed else 0)
@@ -853,6 +891,15 @@ def get_parser():
         nargs="+",
         help="The default, None, will choose a random seed per scene. Otherwise, all "
         "scenes will have the specified seed. Interpreted as an integer if possible.",
+    )
+    parser.add_argument(
+        "--shutter_table",
+        type=Path,
+        default=None,
+        help="DancingThings per-scene motion blur table (JSON). Built from this run's "
+        "seed list if the file does not exist, else reused; passed to the scene jobs "
+        "as render_eevee.shutter_table. Default for runs with the dancing_things config: "
+        "<output_folder>/shutter_table.json.",
     )
     parser.add_argument(
         "--use_existing",

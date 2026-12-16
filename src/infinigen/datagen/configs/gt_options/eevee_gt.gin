@@ -1,0 +1,5 @@
+iterate_scene_tasks.camera_dependent_tasks = [
+    {'name': 'rendereevee', 'func': @rendereevee/queue_render_eevee}, 
+    {'name': 'renderbackup', 'func': @renderbackup/queue_render, 'condition': 'prev_failed'}, 
+    {'name': 'eeveegt', 'func': @eevee_ground_truth/queue_render_eevee}
+]

@@ -1,0 +1,4936 @@
+{
+ "source": "https://polyhaven.com (CC0)",
+ "category": "skies (hdri_day_all)",
+ "resolution": "4k",
+ "assets": {
+  "aarfontein_dusk": {
+   "file": "aarfontein_dusk_4k.hdr",
+   "md5": "20012b57748c8149a1af98429e4866bb",
+   "size": 25191077,
+   "categories": [
+    "outdoor",
+    "nature",
+    "natural light",
+    "low contrast",
+    "skies",
+    "overcast",
+    "sunrise-sunset"
+   ],
+   "authors": [
+    "Dario Barresi"
+   ]
+  },
+  "abandoned_parking": {
+   "file": "abandoned_parking_4k.hdr",
+   "md5": "ea5e366174c57a1a53a4a9818fd87799",
+   "size": 25661358,
+   "categories": [
+    "outdoor",
+    "skies",
+    "urban",
+    "midday",
+    "partly cloudy",
+    "high contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Sergej Majboroda"
+   ]
+  },
+  "abandoned_pathway": {
+   "file": "abandoned_pathway_4k.hdr",
+   "md5": "1692ea2f910bee3d790effc5b7859069",
+   "size": 25522291,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "morning-afternoon",
+    "clear",
+    "high contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Sergej Majboroda"
+   ]
+  },
+  "abandoned_tank_farm_03": {
+   "file": "abandoned_tank_farm_03_4k.hdr",
+   "md5": "c5573efd2923be2480ad8eda34f4218f",
+   "size": 24886579,
+   "categories": [
+    "outdoor",
+    "skies",
+    "urban",
+    "midday",
+    "partly cloudy",
+    "high contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Sergej Majboroda"
+   ]
+  },
+  "abandoned_tank_farm_04": {
+   "file": "abandoned_tank_farm_04_4k.hdr",
+   "md5": "c7bf2d19d592684a03905774fc88d0ad",
+   "size": 25092897,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "morning-afternoon",
+    "partly cloudy",
+    "high contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Sergej Majboroda"
+   ]
+  },
+  "abandoned_tank_farm_05": {
+   "file": "abandoned_tank_farm_05_4k.hdr",
+   "md5": "dc0c7671573bf8bb46c6406dc349beb8",
+   "size": 24605918,
+   "categories": [
+    "outdoor",
+    "nature",
+    "partly cloudy",
+    "natural light",
+    "skies",
+    "medium contrast",
+    "sunrise-sunset"
+   ],
+   "authors": [
+    "Sergej Majboroda"
+   ]
+  },
+  "approaching_storm": {
+   "file": "approaching_storm_4k.hdr",
+   "md5": "1ee5b3edecdaddd45b06691af9f4d516",
+   "size": 25555644,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "morning-afternoon",
+    "partly cloudy",
+    "low contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "aristea_wreck": {
+   "file": "aristea_wreck_4k.hdr",
+   "md5": "ca6f7ad43d0cc71f12760ebdfd304868",
+   "size": 25322737,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "midday",
+    "partly cloudy",
+    "medium contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "aristea_wreck_puresky": {
+   "file": "aristea_wreck_puresky_4k.hdr",
+   "md5": "793c76233b0b5f54bbaf8c0e847685b8",
+   "size": 19039424,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "midday",
+    "partly cloudy",
+    "medium contrast",
+    "natural light",
+    "pure skies"
+   ],
+   "authors": [
+    "Greg Zaal",
+    "Jarod Guest"
+   ]
+  },
+  "autumn_field": {
+   "file": "autumn_field_4k.hdr",
+   "md5": "d572ad0fc83009e0657fe0e97c28d08c",
+   "size": 25683895,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "high contrast",
+    "clear",
+    "morning-afternoon"
+   ],
+   "authors": [
+    "Sergej Majboroda"
+   ]
+  },
+  "autumn_field_puresky": {
+   "file": "autumn_field_puresky_4k.hdr",
+   "md5": "7891f2f4b9448b2aa4959f78cd4d6cfc",
+   "size": 16984221,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "high contrast",
+    "clear",
+    "morning-afternoon",
+    "pure skies"
+   ],
+   "authors": [
+    "Jarod Guest",
+    "Sergej Majboroda"
+   ]
+  },
+  "autumn_hill_view": {
+   "file": "autumn_hill_view_4k.hdr",
+   "md5": "d36bce00322316d2e99ddbf1ff03d310",
+   "size": 25405204,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "partly cloudy",
+    "morning-afternoon",
+    "high contrast"
+   ],
+   "authors": [
+    "Grzegorz Wronkowski"
+   ]
+  },
+  "autumn_hilly_field": {
+   "file": "autumn_hilly_field_4k.hdr",
+   "md5": "d927a49a43ede2b32ed3fd37592bb6d9",
+   "size": 24589617,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "high contrast",
+    "clear",
+    "morning-afternoon"
+   ],
+   "authors": [
+    "Grzegorz Wronkowski"
+   ]
+  },
+  "autumn_park": {
+   "file": "autumn_park_4k.hdr",
+   "md5": "38927e06b56c0acf62dcad8d84f3969f",
+   "size": 25165965,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "morning-afternoon",
+    "clear",
+    "high contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Sergej Majboroda"
+   ]
+  },
+  "aviation_museum_hill": {
+   "file": "aviation_museum_hill_4k.hdr",
+   "md5": "390afb124cb2d066a6a7ac25bbb272fe",
+   "size": 24355371,
+   "categories": [
+    "natural light",
+    "outdoor",
+    "skies",
+    "nature",
+    "clear",
+    "morning-afternoon",
+    "high contrast"
+   ],
+   "authors": [
+    "Sergej Majboroda"
+   ]
+  },
+  "bambanani_sunset": {
+   "file": "bambanani_sunset_4k.hdr",
+   "md5": "6ce0a38d41c660becbb131c126199581",
+   "size": 25737921,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "partly cloudy",
+    "medium contrast",
+    "sunrise-sunset"
+   ],
+   "authors": [
+    "Dimitrios Savva",
+    "Jarod Guest"
+   ]
+  },
+  "beach_parking": {
+   "file": "beach_parking_4k.hdr",
+   "md5": "77ac3aa8effec9b3380cd0ef6e0cb283",
+   "size": 23476378,
+   "categories": [
+    "outdoor",
+    "skies",
+    "urban",
+    "sunrise-sunset",
+    "overcast",
+    "low contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal",
+    "Rico Cilliers"
+   ]
+  },
+  "belfast_sunset": {
+   "file": "belfast_sunset_4k.hdr",
+   "md5": "84dcd1c1ee14d42cb3e1534166d22dfc",
+   "size": 25068503,
+   "categories": [
+    "natural light",
+    "outdoor",
+    "nature",
+    "low contrast",
+    "partly cloudy",
+    "sunrise-sunset",
+    "skies"
+   ],
+   "authors": [
+    "Greg Zaal",
+    "Dimitrios Savva"
+   ]
+  },
+  "belfast_sunset_puresky": {
+   "file": "belfast_sunset_puresky_4k.hdr",
+   "md5": "52d2339c16069a2aaa7fd37a320d8495",
+   "size": 17420114,
+   "categories": [
+    "natural light",
+    "outdoor",
+    "nature",
+    "low contrast",
+    "partly cloudy",
+    "sunrise-sunset",
+    "skies",
+    "pure skies"
+   ],
+   "authors": [
+    "Greg Zaal",
+    "Dimitrios Savva",
+    "Jarod Guest"
+   ]
+  },
+  "bell_park_dawn": {
+   "file": "bell_park_dawn_4k.hdr",
+   "md5": "2e4ce45547376a858a034139c5df58e3",
+   "size": 27179843,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "low contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "bell_park_pier": {
+   "file": "bell_park_pier_4k.hdr",
+   "md5": "44f76e096205b7b592b41829749aba3a",
+   "size": 23682283,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "medium contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "bloem_field_sunrise": {
+   "file": "bloem_field_sunrise_4k.hdr",
+   "md5": "c241a27e61a118c06e385de88f03e3a9",
+   "size": 26680781,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "clear",
+    "medium contrast",
+    "sunrise-sunset"
+   ],
+   "authors": [
+    "Jenelle van Heerden",
+    "Greg Zaal"
+   ]
+  },
+  "bloem_hill_01": {
+   "file": "bloem_hill_01_4k.hdr",
+   "md5": "0b579a9e44d9527c9feedaaeff7c09db",
+   "size": 25493193,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "low contrast",
+    "overcast",
+    "midday"
+   ],
+   "authors": [
+    "Jenelle van Heerden",
+    "Greg Zaal"
+   ]
+  },
+  "bloem_hill_02": {
+   "file": "bloem_hill_02_4k.hdr",
+   "md5": "60bed7cc3c927a345c2669848fbb8606",
+   "size": 25013738,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "low contrast",
+    "overcast",
+    "midday"
+   ],
+   "authors": [
+    "Jenelle van Heerden",
+    "Greg Zaal"
+   ]
+  },
+  "bloem_hill_03": {
+   "file": "bloem_hill_03_4k.hdr",
+   "md5": "4c27086635b448f539c97d61fc024224",
+   "size": 25864957,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "low contrast",
+    "overcast",
+    "midday"
+   ],
+   "authors": [
+    "Jenelle van Heerden",
+    "Greg Zaal"
+   ]
+  },
+  "blouberg_sunrise_1": {
+   "file": "blouberg_sunrise_1_4k.hdr",
+   "md5": "c1901db558fe045f98402b553fc4e248",
+   "size": 23316249,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "low contrast",
+    "natural light",
+    "collection: smugglers_cove"
+   ],
+   "authors": [
+    "Greg Zaal",
+    "Rico Cilliers"
+   ]
+  },
+  "blouberg_sunrise_2": {
+   "file": "blouberg_sunrise_2_4k.hdr",
+   "md5": "4ff043e1ebabbb8fb3a75f9c71bb827f",
+   "size": 24038652,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "low contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal",
+    "Rico Cilliers"
+   ]
+  },
+  "blue_lagoon": {
+   "file": "blue_lagoon_4k.hdr",
+   "md5": "63ad23f48ea360311753380e8d5ec174",
+   "size": 23710295,
+   "categories": [
+    "outdoor",
+    "skies",
+    "urban",
+    "morning-afternoon",
+    "partly cloudy",
+    "high contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "cannon": {
+   "file": "cannon_4k.hdr",
+   "md5": "81ff9915b6a6f9146084c3d18c23bea2",
+   "size": 21748761,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "midday",
+    "overcast",
+    "low contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "cape_hill": {
+   "file": "cape_hill_4k.hdr",
+   "md5": "d8448bb4b4eb61f5979a558e8602da2e",
+   "size": 25033751,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "high contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal",
+    "Rico Cilliers"
+   ]
+  },
+  "cayley_lookout": {
+   "file": "cayley_lookout_4k.hdr",
+   "md5": "ae883166d9c06657fc0106cc511e98ba",
+   "size": 25667353,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "morning-afternoon",
+    "partly cloudy",
+    "medium contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "cedar_bridge": {
+   "file": "cedar_bridge_4k.hdr",
+   "md5": "9a0bd007b131eb8e8b89e5c0445341e0",
+   "size": 25849716,
+   "categories": [
+    "outdoor",
+    "skies",
+    "urban",
+    "partly cloudy",
+    "morning-afternoon",
+    "low contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "cedar_bridge_2": {
+   "file": "cedar_bridge_2_4k.hdr",
+   "md5": "d8037dbf23ea4f89b0487dea07f7c6f2",
+   "size": 25008491,
+   "categories": [
+    "natural light",
+    "outdoor",
+    "urban",
+    "high contrast",
+    "partly cloudy",
+    "midday",
+    "skies"
+   ],
+   "authors": [
+    "Dario Barresi"
+   ]
+  },
+  "cedar_bridge_sunset_1": {
+   "file": "cedar_bridge_sunset_1_4k.hdr",
+   "md5": "7496ca3ee9d3c45d3593e7f77229c58c",
+   "size": 25747602,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "skies",
+    "partly cloudy",
+    "sunrise-sunset",
+    "medium contrast",
+    "urban"
+   ],
+   "authors": [
+    "Dario Barresi"
+   ]
+  },
+  "cedar_bridge_sunset_2": {
+   "file": "cedar_bridge_sunset_2_4k.hdr",
+   "md5": "7b3993797dc95307ff5e5cdf58d9de1a",
+   "size": 25175634,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "urban",
+    "partly cloudy",
+    "sunrise-sunset",
+    "skies",
+    "low contrast"
+   ],
+   "authors": [
+    "Dario Barresi"
+   ]
+  },
+  "champagne_castle_1": {
+   "file": "champagne_castle_1_4k.hdr",
+   "md5": "f38af02db7067e9122283dcf7e74e7ae",
+   "size": 26379983,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "low contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "circus_maximus_1": {
+   "file": "circus_maximus_1_4k.hdr",
+   "md5": "e027de608a1085b81e1ddc7271febf37",
+   "size": 26051607,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "morning-afternoon",
+    "partly cloudy",
+    "low contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal",
+    "Rico Cilliers"
+   ]
+  },
+  "circus_maximus_2": {
+   "file": "circus_maximus_2_4k.hdr",
+   "md5": "56dc501e9218dba775ebc5c5db068922",
+   "size": 23910470,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "midday",
+    "clear",
+    "high contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal",
+    "Rico Cilliers"
+   ]
+  },
+  "citrus_orchard": {
+   "file": "citrus_orchard_4k.hdr",
+   "md5": "5aefe34d0a0416c8ac3b0c044212a78b",
+   "size": 25816585,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "partly cloudy",
+    "sunrise-sunset",
+    "low contrast"
+   ],
+   "authors": [
+    "Dimitrios Savva",
+    "Jarod Guest"
+   ]
+  },
+  "citrus_orchard_puresky": {
+   "file": "citrus_orchard_puresky_4k.hdr",
+   "md5": "a9c00c36d814cc868113382c0d3fe27f",
+   "size": 18459533,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "partly cloudy",
+    "sunrise-sunset",
+    "low contrast",
+    "pure skies"
+   ],
+   "authors": [
+    "Dimitrios Savva",
+    "Jarod Guest"
+   ]
+  },
+  "citrus_orchard_road": {
+   "file": "citrus_orchard_road_4k.hdr",
+   "md5": "6ad074af8dbe4e1c5ddbf02da0059942",
+   "size": 25168336,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "partly cloudy",
+    "sunrise-sunset",
+    "skies",
+    "low contrast"
+   ],
+   "authors": [
+    "Dimitrios Savva",
+    "Jarod Guest"
+   ]
+  },
+  "citrus_orchard_road_puresky": {
+   "file": "citrus_orchard_road_puresky_4k.hdr",
+   "md5": "6663e20fb82330be506934c161562f04",
+   "size": 18704335,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "partly cloudy",
+    "sunrise-sunset",
+    "skies",
+    "low contrast",
+    "pure skies"
+   ],
+   "authors": [
+    "Dimitrios Savva",
+    "Jarod Guest"
+   ]
+  },
+  "clarens_midday": {
+   "file": "clarens_midday_4k.hdr",
+   "md5": "7efb0689bac3f6618a220ffc1ad92f8e",
+   "size": 25749971,
+   "categories": [
+    "natural light",
+    "nature",
+    "outdoor",
+    "low contrast",
+    "midday",
+    "partly cloudy",
+    "skies"
+   ],
+   "authors": [
+    "Dimitrios Savva",
+    "Jarod Guest"
+   ]
+  },
+  "cloud_layers": {
+   "file": "cloud_layers_4k.hdr",
+   "md5": "c93c30e5984e723157c411f32fc9c3e5",
+   "size": 27763254,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "midday",
+    "partly cloudy",
+    "natural light",
+    "high contrast"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "delta_2": {
+   "file": "delta_2_4k.hdr",
+   "md5": "44277afac720c9134595090372f67f84",
+   "size": 25992918,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "midday",
+    "partly cloudy",
+    "high contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "derelict_overpass": {
+   "file": "derelict_overpass_4k.hdr",
+   "md5": "4bec771aa55eaff2482d36a3f71dd989",
+   "size": 25455516,
+   "categories": [
+    "outdoor",
+    "skies",
+    "urban",
+    "morning-afternoon",
+    "partly cloudy",
+    "high contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "dirt_bike_track_01": {
+   "file": "dirt_bike_track_01_4k.hdr",
+   "md5": "a6b7ba1f3e242efd5c4ce4f2bacd9bf4",
+   "size": 25831676,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "morning-afternoon",
+    "partly cloudy",
+    "high contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Sergej Majboroda"
+   ]
+  },
+  "drackenstein_quarry": {
+   "file": "drackenstein_quarry_4k.hdr",
+   "md5": "276084ce1709ec6f5b40bd1973acdbf9",
+   "size": 26757331,
+   "categories": [
+    "outdoor",
+    "skies",
+    "partly cloudy",
+    "nature",
+    "natural light",
+    "low contrast",
+    "sunrise-sunset"
+   ],
+   "authors": [
+    "Andreas Mischok"
+   ]
+  },
+  "drackenstein_quarry_puresky": {
+   "file": "drackenstein_quarry_puresky_4k.hdr",
+   "md5": "9a726fb916aa83d38dc56237302bd37e",
+   "size": 18937863,
+   "categories": [
+    "outdoor",
+    "skies",
+    "partly cloudy",
+    "nature",
+    "natural light",
+    "low contrast",
+    "sunrise-sunset",
+    "pure skies"
+   ],
+   "authors": [
+    "Andreas Mischok",
+    "Jarod Guest"
+   ]
+  },
+  "drakensberg_solitary_mountain": {
+   "file": "drakensberg_solitary_mountain_4k.hdr",
+   "md5": "a77dd2d08b4edca0d9eed2c2e5a86c3e",
+   "size": 24932350,
+   "categories": [
+    "natural light",
+    "outdoor",
+    "nature",
+    "skies",
+    "clear",
+    "morning-afternoon",
+    "high contrast"
+   ],
+   "authors": [
+    "Dimitrios Savva",
+    "Jarod Guest"
+   ]
+  },
+  "drakensberg_solitary_mountain_puresky": {
+   "file": "drakensberg_solitary_mountain_puresky_4k.hdr",
+   "md5": "2bcbf7dc8e8e6a93e1dd3bbaa5980618",
+   "size": 17380481,
+   "categories": [
+    "natural light",
+    "outdoor",
+    "nature",
+    "skies",
+    "clear",
+    "morning-afternoon",
+    "high contrast",
+    "pure skies"
+   ],
+   "authors": [
+    "Dimitrios Savva",
+    "Jarod Guest"
+   ]
+  },
+  "dreifaltigkeitsberg": {
+   "file": "dreifaltigkeitsberg_4k.hdr",
+   "md5": "289581c289c6defb075ed2228fc0a3e6",
+   "size": 26679675,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "natural light",
+    "midday",
+    "clear"
+   ],
+   "authors": [
+    "Andreas Mischok"
+   ]
+  },
+  "driving_school": {
+   "file": "driving_school_4k.hdr",
+   "md5": "20796bb7fa7eb09c104369be03e00722",
+   "size": 26120222,
+   "categories": [
+    "outdoor",
+    "skies",
+    "urban",
+    "morning-afternoon",
+    "partly cloudy",
+    "high contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Sergej Majboroda"
+   ]
+  },
+  "dry_cracked_lake": {
+   "file": "dry_cracked_lake_4k.hdr",
+   "md5": "7d217702567907138c885c3f44561128",
+   "size": 24652420,
+   "categories": [
+    "natural light",
+    "outdoor",
+    "nature",
+    "high contrast",
+    "skies",
+    "partly cloudy",
+    "morning-afternoon"
+   ],
+   "authors": [
+    "Dimitrios Savva",
+    "Jarod Guest"
+   ]
+  },
+  "dry_field": {
+   "file": "dry_field_4k.hdr",
+   "md5": "22f2ed608ee1fbf8710e958b68110c11",
+   "size": 26541797,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "partly cloudy",
+    "morning-afternoon",
+    "high contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "ehingen_hillside": {
+   "file": "ehingen_hillside_4k.hdr",
+   "md5": "fd81ec528bfcca38cb47ba889c46d739",
+   "size": 26521292,
+   "categories": [
+    "natural light",
+    "outdoor",
+    "nature",
+    "high contrast",
+    "skies",
+    "sunrise-sunset",
+    "partly cloudy"
+   ],
+   "authors": [
+    "Andreas Mischok"
+   ]
+  },
+  "ehingen_hillside_02": {
+   "file": "ehingen_hillside_02_4k.hdr",
+   "md5": "c5835aaff65ce80b79cc3cd3944ac1d8",
+   "size": 25889234,
+   "categories": [
+    "natural light",
+    "outdoor",
+    "nature",
+    "high contrast",
+    "partly cloudy",
+    "morning-afternoon",
+    "skies"
+   ],
+   "authors": [
+    "Andreas Mischok"
+   ]
+  },
+  "etzwihl": {
+   "file": "etzwihl_4k.hdr",
+   "md5": "c38f8ae16d8e5d8788aa6b8590794ecb",
+   "size": 26468994,
+   "categories": [
+    "outdoor",
+    "sunrise-sunset",
+    "skies",
+    "natural light",
+    "nature",
+    "partly cloudy",
+    "low contrast"
+   ],
+   "authors": [
+    "Adrian Kubasa"
+   ]
+  },
+  "evening_field": {
+   "file": "evening_field_4k.hdr",
+   "md5": "feb4489acb4e12c64ef45070688a718d",
+   "size": 25862697,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "partly cloudy",
+    "low contrast",
+    "sunrise-sunset"
+   ],
+   "authors": [
+    "Sergej Majboroda"
+   ]
+  },
+  "evening_road_01": {
+   "file": "evening_road_01_4k.hdr",
+   "md5": "26d46b6021e1ee65629dad9c56661adb",
+   "size": 25365606,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "medium contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Sergej Majboroda"
+   ]
+  },
+  "evening_road_01_puresky": {
+   "file": "evening_road_01_puresky_4k.hdr",
+   "md5": "3461499a68e8fe03ec42592f4bc2d5ef",
+   "size": 18692813,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "medium contrast",
+    "natural light",
+    "pure skies"
+   ],
+   "authors": [
+    "Jarod Guest",
+    "Sergej Majboroda"
+   ]
+  },
+  "farm_field": {
+   "file": "farm_field_4k.hdr",
+   "md5": "a20b2d2f0dd0c9c9f6f4fc74430288dc",
+   "size": 25592776,
+   "categories": [
+    "natural light",
+    "outdoor",
+    "nature",
+    "partly cloudy",
+    "low contrast",
+    "midday",
+    "skies"
+   ],
+   "authors": [
+    "Dimitrios Savva",
+    "Jarod Guest"
+   ]
+  },
+  "farm_field_puresky": {
+   "file": "farm_field_puresky_4k.hdr",
+   "md5": "f07abd431e00742b9d2f4ba5fbb0613d",
+   "size": 18996174,
+   "categories": [
+    "natural light",
+    "outdoor",
+    "nature",
+    "partly cloudy",
+    "low contrast",
+    "midday",
+    "skies",
+    "pure skies"
+   ],
+   "authors": [
+    "Dimitrios Savva",
+    "Jarod Guest"
+   ]
+  },
+  "farm_road": {
+   "file": "farm_road_4k.hdr",
+   "md5": "51a5043a969cb4f5bfb1be5e83edd007",
+   "size": 24873663,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "low contrast",
+    "overcast",
+    "midday"
+   ],
+   "authors": [
+    "Dario Barresi"
+   ]
+  },
+  "farm_sunset": {
+   "file": "farm_sunset_4k.hdr",
+   "md5": "ad0159f28e87444f93b90209cdfed5e1",
+   "size": 26567283,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "clear",
+    "sunrise-sunset",
+    "skies",
+    "low contrast"
+   ],
+   "authors": [
+    "Dimitrios Savva",
+    "Jarod Guest"
+   ]
+  },
+  "farmland_overcast": {
+   "file": "farmland_overcast_4k.hdr",
+   "md5": "42eb800b22325873d8b31cfa8a20ffe0",
+   "size": 25689531,
+   "categories": [
+    "outdoor",
+    "low contrast",
+    "natural light",
+    "nature",
+    "skies",
+    "overcast",
+    "morning-afternoon"
+   ],
+   "authors": [
+    "Grzegorz Wronkowski"
+   ]
+  },
+  "fish_hoek_beach": {
+   "file": "fish_hoek_beach_4k.hdr",
+   "md5": "5963f6bb17c8da4c8daedb4a4fd13a8f",
+   "size": 22759214,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "overcast",
+    "low contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal",
+    "Rico Cilliers"
+   ]
+  },
+  "flamingo_pan": {
+   "file": "flamingo_pan_4k.hdr",
+   "md5": "851bac28aba8f80f23cbe269398b043b",
+   "size": 25353710,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "partly cloudy",
+    "low contrast",
+    "sunrise-sunset"
+   ],
+   "authors": [
+    "Dimitrios Savva",
+    "Jarod Guest"
+   ]
+  },
+  "flower_road": {
+   "file": "flower_road_4k.hdr",
+   "md5": "64e747c351fe301ded6057064102580b",
+   "size": 21046222,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "morning-afternoon",
+    "clear",
+    "high contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "fouriesburg_mountain_cloudy": {
+   "file": "fouriesburg_mountain_cloudy_4k.hdr",
+   "md5": "af5c22b26f27d82d0b7236158d688467",
+   "size": 24260427,
+   "categories": [
+    "natural light",
+    "outdoor",
+    "nature",
+    "low contrast",
+    "morning-afternoon",
+    "overcast",
+    "skies"
+   ],
+   "authors": [
+    "Dimitrios Savva",
+    "Jarod Guest"
+   ]
+  },
+  "fouriesburg_mountain_lookout": {
+   "file": "fouriesburg_mountain_lookout_4k.hdr",
+   "md5": "3e261d61c1e8d4101499ae5add9b9dda",
+   "size": 23419202,
+   "categories": [
+    "outdoor",
+    "nature",
+    "natural light",
+    "partly cloudy",
+    "sunrise-sunset",
+    "high contrast",
+    "skies"
+   ],
+   "authors": [
+    "Dimitrios Savva",
+    "Jarod Guest"
+   ]
+  },
+  "fouriesburg_mountain_lookout_2": {
+   "file": "fouriesburg_mountain_lookout_2_4k.hdr",
+   "md5": "3096709e13d8d0916a2885c85da0fa5a",
+   "size": 25505865,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "clear",
+    "skies",
+    "low contrast",
+    "sunrise-sunset"
+   ],
+   "authors": [
+    "Dimitrios Savva",
+    "Jarod Guest"
+   ]
+  },
+  "fouriesburg_mountain_midday": {
+   "file": "fouriesburg_mountain_midday_4k.hdr",
+   "md5": "d20b8ef9e2e63e29a48c1426a93891e4",
+   "size": 22687270,
+   "categories": [
+    "natural light",
+    "outdoor",
+    "nature",
+    "partly cloudy",
+    "midday",
+    "high contrast",
+    "skies"
+   ],
+   "authors": [
+    "Dimitrios Savva",
+    "Jarod Guest"
+   ]
+  },
+  "freight_station": {
+   "file": "freight_station_4k.hdr",
+   "md5": "0c398c25d8db050d8983fe14d4b282f4",
+   "size": 25778949,
+   "categories": [
+    "outdoor",
+    "skies",
+    "urban",
+    "sunrise-sunset",
+    "partly cloudy",
+    "medium contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Sergej Majboroda"
+   ]
+  },
+  "furry_clouds": {
+   "file": "furry_clouds_4k.hdr",
+   "md5": "4b7b6185d2660f52790ed85645349f99",
+   "size": 25976496,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "urban",
+    "morning-afternoon",
+    "partly cloudy",
+    "high contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal",
+    "Rico Cilliers"
+   ]
+  },
+  "goegap_road": {
+   "file": "goegap_road_4k.hdr",
+   "md5": "91771511f69fd0dd98e8e6663e68caba",
+   "size": 26854237,
+   "categories": [
+    "natural light",
+    "outdoor",
+    "nature",
+    "skies",
+    "partly cloudy",
+    "high contrast",
+    "sunrise-sunset",
+    "collection: namaqualand"
+   ],
+   "authors": [
+    "Greg Zaal",
+    "James Ray Cock"
+   ]
+  },
+  "golden_gate_hills": {
+   "file": "golden_gate_hills_4k.hdr",
+   "md5": "6dbf09043d88cdbe7fca7f8c3cc2a675",
+   "size": 25640286,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "partly cloudy",
+    "high contrast",
+    "midday",
+    "morning-afternoon"
+   ],
+   "authors": [
+    "Dimitrios Savva",
+    "Jarod Guest"
+   ]
+  },
+  "grasslands_sunset": {
+   "file": "grasslands_sunset_4k.hdr",
+   "md5": "e9ef5b6a97ab93bcf2b08d84caafcd82",
+   "size": 25988030,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "partly cloudy",
+    "low contrast",
+    "sunrise-sunset"
+   ],
+   "authors": [
+    "Dimitrios Savva",
+    "Jarod Guest"
+   ]
+  },
+  "green_point_park": {
+   "file": "green_point_park_4k.hdr",
+   "md5": "ec4d60d067c7bdfe038f8a35a8e26429",
+   "size": 25864362,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "morning-afternoon",
+    "partly cloudy",
+    "high contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal",
+    "Rico Cilliers"
+   ]
+  },
+  "harties": {
+   "file": "harties_4k.hdr",
+   "md5": "48ab40e99dd4f145b86669be7c027002",
+   "size": 26848812,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "midday",
+    "partly cloudy",
+    "high contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "harvest": {
+   "file": "harvest_4k.hdr",
+   "md5": "ee285d569d42c3f63cf31aaeb3644181",
+   "size": 25798158,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "clear",
+    "high contrast",
+    "morning-afternoon"
+   ],
+   "authors": [
+    "Greg Zaal",
+    "Sergej Majboroda"
+   ]
+  },
+  "hausdorf_clear_sky": {
+   "file": "hausdorf_clear_sky_4k.hdr",
+   "md5": "26e8acbd9c25742d40024f187653ded7",
+   "size": 25905504,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "clear",
+    "morning-afternoon",
+    "high contrast"
+   ],
+   "authors": [
+    "Grzegorz Wronkowski"
+   ]
+  },
+  "hay_bales": {
+   "file": "hay_bales_4k.hdr",
+   "md5": "8d53fef7be5b2c002c516b73b58305f7",
+   "size": 23528166,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "partly cloudy",
+    "high contrast",
+    "midday"
+   ],
+   "authors": [
+    "Grzegorz Wronkowski"
+   ]
+  },
+  "hilltop_construction": {
+   "file": "hilltop_construction_4k.hdr",
+   "md5": "406ffed95d5d21288c3698f906914774",
+   "size": 27212515,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "midday",
+    "clear",
+    "high contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "hilly_terrain_01": {
+   "file": "hilly_terrain_01_4k.hdr",
+   "md5": "7888e78b17f761afa470ea0f823a7ac8",
+   "size": 26073068,
+   "categories": [
+    "outdoor",
+    "nature",
+    "partly cloudy",
+    "sunrise-sunset",
+    "medium contrast",
+    "natural light",
+    "skies"
+   ],
+   "authors": [
+    "Sergej Majboroda"
+   ]
+  },
+  "hilly_terrain_01_puresky": {
+   "file": "hilly_terrain_01_puresky_4k.hdr",
+   "md5": "7187d4e09c18d940747b5ad6c808dfcb",
+   "size": 18451490,
+   "categories": [
+    "outdoor",
+    "nature",
+    "partly cloudy",
+    "sunrise-sunset",
+    "medium contrast",
+    "natural light",
+    "skies",
+    "pure skies"
+   ],
+   "authors": [
+    "Jarod Guest",
+    "Sergej Majboroda"
+   ]
+  },
+  "hochsal_field": {
+   "file": "hochsal_field_4k.hdr",
+   "md5": "78cec73a206ce162305b76aa47db65e2",
+   "size": 24574189,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "high contrast",
+    "clear",
+    "morning-afternoon"
+   ],
+   "authors": [
+    "Adrian Kubasa"
+   ]
+  },
+  "horn-koppe_snow": {
+   "file": "horn-koppe_snow_4k.hdr",
+   "md5": "04f68f6b765e6f940fabbc4820690f8a",
+   "size": 22615821,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "high contrast",
+    "clear",
+    "morning-afternoon"
+   ],
+   "authors": [
+    "Grzegorz Wronkowski"
+   ]
+  },
+  "horn-koppe_spring": {
+   "file": "horn-koppe_spring_4k.hdr",
+   "md5": "37499aae9a127e92ffd607f77db684fa",
+   "size": 24630972,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "partly cloudy",
+    "midday",
+    "high contrast"
+   ],
+   "authors": [
+    "Grzegorz Wronkowski"
+   ]
+  },
+  "industrial_sunset": {
+   "file": "industrial_sunset_4k.hdr",
+   "md5": "1923ea0279e1be47075d082c9c6d7509",
+   "size": 26242615,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "low contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Sergej Majboroda"
+   ]
+  },
+  "industrial_sunset_02": {
+   "file": "industrial_sunset_02_4k.hdr",
+   "md5": "dd4c7bc2e2580a3ec2c4e913ad57555d",
+   "size": 25895750,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "natural light",
+    "partly cloudy",
+    "medium contrast",
+    "sunrise-sunset"
+   ],
+   "authors": [
+    "Sergej Majboroda"
+   ]
+  },
+  "industrial_sunset_02_puresky": {
+   "file": "industrial_sunset_02_puresky_4k.hdr",
+   "md5": "4622800e22ecc1b2930e03df65fb3a00",
+   "size": 16086915,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "natural light",
+    "partly cloudy",
+    "medium contrast",
+    "sunrise-sunset",
+    "pure skies"
+   ],
+   "authors": [
+    "Jarod Guest",
+    "Sergej Majboroda"
+   ]
+  },
+  "industrial_sunset_puresky": {
+   "file": "industrial_sunset_puresky_4k.hdr",
+   "md5": "45dde2afb42e42fa7b2f3a3b36bf6a95",
+   "size": 16409672,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "low contrast",
+    "natural light",
+    "pure skies"
+   ],
+   "authors": [
+    "Jarod Guest",
+    "Sergej Majboroda"
+   ]
+  },
+  "je_gray_park": {
+   "file": "je_gray_park_4k.hdr",
+   "md5": "52c20be50f1d705c1f3bfdc1bd8dce1e",
+   "size": 25135833,
+   "categories": [
+    "outdoor",
+    "nature",
+    "morning-afternoon",
+    "partly cloudy",
+    "natural light",
+    "high contrast",
+    "skies"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "kiara_1_dawn": {
+   "file": "kiara_1_dawn_4k.hdr",
+   "md5": "a5f920050bfe68b349bd108f95d92c59",
+   "size": 25413182,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "medium contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "kiara_2_sunrise": {
+   "file": "kiara_2_sunrise_4k.hdr",
+   "md5": "3c930c32d65977a2f8c12b6cfab64a0e",
+   "size": 25749376,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "high contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "kiara_3_morning": {
+   "file": "kiara_3_morning_4k.hdr",
+   "md5": "f699f07b890446cdcea715de1671843e",
+   "size": 26596499,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "morning-afternoon",
+    "partly cloudy",
+    "high contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "kiara_4_mid-morning": {
+   "file": "kiara_4_mid-morning_4k.hdr",
+   "md5": "6ac29c08210d0047567f67e187927ee8",
+   "size": 25432716,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "midday",
+    "clear",
+    "high contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "kiara_5_noon": {
+   "file": "kiara_5_noon_4k.hdr",
+   "md5": "ce42b09bd26de6781dddb6a28da1473b",
+   "size": 25246141,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "midday",
+    "clear",
+    "high contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "kiara_6_afternoon": {
+   "file": "kiara_6_afternoon_4k.hdr",
+   "md5": "bb983fa63c5240d8aee32087dc0566e9",
+   "size": 25771542,
+   "categories": [
+    "outdoor",
+    "skies",
+    "morning-afternoon",
+    "nature",
+    "clear",
+    "high contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "kiara_7_late-afternoon": {
+   "file": "kiara_7_late-afternoon_4k.hdr",
+   "md5": "151c7979673ef71249c924a38354a12b",
+   "size": 25917904,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "clear",
+    "high contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "kiara_8_sunset": {
+   "file": "kiara_8_sunset_4k.hdr",
+   "md5": "e5adddf87cf40d30f094ce9fcf5fcc4f",
+   "size": 25862306,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "clear",
+    "high contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "kiara_9_dusk": {
+   "file": "kiara_9_dusk_4k.hdr",
+   "md5": "d5f6ffb52f2452e5e1a9257bcefba18a",
+   "size": 25937614,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "clear",
+    "low contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "klippad_dawn_1": {
+   "file": "klippad_dawn_1_4k.hdr",
+   "md5": "ad93144c63d068cd446b1dfa89cf1749",
+   "size": 25744420,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "partly cloudy",
+    "low contrast",
+    "sunrise-sunset",
+    "collection: namaqualand"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "klippad_dawn_2": {
+   "file": "klippad_dawn_2_4k.hdr",
+   "md5": "50789b97b88777af626042e333097fe0",
+   "size": 26202598,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "partly cloudy",
+    "low contrast",
+    "sunrise-sunset",
+    "collection: namaqualand"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "klippad_sunrise_1": {
+   "file": "klippad_sunrise_1_4k.hdr",
+   "md5": "a62de64e16eaf332df2beacec20273ff",
+   "size": 25820017,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "partly cloudy",
+    "low contrast",
+    "sunrise-sunset",
+    "collection: namaqualand"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "klippad_sunrise_2": {
+   "file": "klippad_sunrise_2_4k.hdr",
+   "md5": "83f12230770fbb94430ceb19f734e16c",
+   "size": 25840012,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "partly cloudy",
+    "sunrise-sunset",
+    "medium contrast",
+    "collection: namaqualand"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "kloetzle_blei": {
+   "file": "kloetzle_blei_4k.hdr",
+   "md5": "b7dc839f99ee445a28a77b048ac29652",
+   "size": 26756407,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "morning-afternoon",
+    "overcast",
+    "low contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Andreas Mischok"
+   ]
+  },
+  "kloofendal_28d_misty": {
+   "file": "kloofendal_28d_misty_4k.hdr",
+   "md5": "efad207930dce847ddf20b1bbe9723c5",
+   "size": 24918563,
+   "categories": [
+    "outdoor",
+    "skies",
+    "natural light",
+    "nature",
+    "partly cloudy",
+    "medium contrast",
+    "morning-afternoon",
+    "collection: verdant_trail"
+   ],
+   "authors": [
+    "Greg Zaal",
+    "Jenelle van Heerden"
+   ]
+  },
+  "kloofendal_28d_misty_puresky": {
+   "file": "kloofendal_28d_misty_puresky_4k.hdr",
+   "md5": "c8daf26e6596f253c0bd308e21fa6486",
+   "size": 16126708,
+   "categories": [
+    "outdoor",
+    "skies",
+    "natural light",
+    "nature",
+    "partly cloudy",
+    "medium contrast",
+    "morning-afternoon",
+    "pure skies"
+   ],
+   "authors": [
+    "Greg Zaal",
+    "Jenelle van Heerden"
+   ]
+  },
+  "kloofendal_38d_partly_cloudy": {
+   "file": "kloofendal_38d_partly_cloudy_4k.hdr",
+   "md5": "2e4856c5f3473fbaab815ec1eccf49ed",
+   "size": 25444952,
+   "categories": [
+    "outdoor",
+    "nature",
+    "partly cloudy",
+    "natural light",
+    "midday",
+    "high contrast",
+    "skies",
+    "collection: verdant_trail"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "kloofendal_38d_partly_cloudy_puresky": {
+   "file": "kloofendal_38d_partly_cloudy_puresky_4k.hdr",
+   "md5": "f0e9e19f824767c92f36d2af7ae605b8",
+   "size": 20462635,
+   "categories": [
+    "outdoor",
+    "nature",
+    "partly cloudy",
+    "natural light",
+    "midday",
+    "high contrast",
+    "skies",
+    "pure skies"
+   ],
+   "authors": [
+    "Greg Zaal",
+    "Jarod Guest"
+   ]
+  },
+  "kloofendal_43d_clear": {
+   "file": "kloofendal_43d_clear_4k.hdr",
+   "md5": "e2a0c631ea351ab4350e7ed49585694a",
+   "size": 25138105,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "partly cloudy",
+    "clear",
+    "skies",
+    "high contrast",
+    "midday",
+    "collection: verdant_trail"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "kloofendal_43d_clear_puresky": {
+   "file": "kloofendal_43d_clear_puresky_4k.hdr",
+   "md5": "4e0af6bcab0e373639f3b48b6677a2c1",
+   "size": 18429221,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "partly cloudy",
+    "clear",
+    "skies",
+    "high contrast",
+    "midday",
+    "pure skies"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "kloofendal_48d_partly_cloudy": {
+   "file": "kloofendal_48d_partly_cloudy_4k.hdr",
+   "md5": "afb5e5f0c035d24567e8d778dd35c752",
+   "size": 25820705,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "midday",
+    "partly cloudy",
+    "high contrast",
+    "natural light",
+    "collection: verdant_trail"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "kloofendal_48d_partly_cloudy_puresky": {
+   "file": "kloofendal_48d_partly_cloudy_puresky_4k.hdr",
+   "md5": "816340c969d2e60d659051d13ac3c4dc",
+   "size": 20674857,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "midday",
+    "partly cloudy",
+    "high contrast",
+    "natural light",
+    "pure skies"
+   ],
+   "authors": [
+    "Greg Zaal",
+    "Jarod Guest"
+   ]
+  },
+  "kloofendal_misty_morning": {
+   "file": "kloofendal_misty_morning_4k.hdr",
+   "md5": "882ea98382d02ef0bdaa465b5e96a14a",
+   "size": 24749573,
+   "categories": [
+    "outdoor",
+    "skies",
+    "natural light",
+    "nature",
+    "overcast",
+    "low contrast",
+    "morning-afternoon",
+    "collection: verdant_trail"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "kloofendal_misty_morning_puresky": {
+   "file": "kloofendal_misty_morning_puresky_4k.hdr",
+   "md5": "7f0f40b402cd944c599b88000f53e108",
+   "size": 12659983,
+   "categories": [
+    "outdoor",
+    "skies",
+    "natural light",
+    "nature",
+    "overcast",
+    "low contrast",
+    "morning-afternoon",
+    "pure skies"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "kloofendal_overcast": {
+   "file": "kloofendal_overcast_4k.hdr",
+   "md5": "8884aaf7e23baca1b144d28498a5a6d5",
+   "size": 25195459,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "natural light",
+    "overcast",
+    "low contrast",
+    "morning-afternoon",
+    "collection: verdant_trail"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "kloofendal_overcast_puresky": {
+   "file": "kloofendal_overcast_puresky_4k.hdr",
+   "md5": "6678d8e9a87f9b8cdfc4fc4038591d59",
+   "size": 16953534,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "natural light",
+    "overcast",
+    "low contrast",
+    "morning-afternoon",
+    "pure skies"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "kloppenheim_01": {
+   "file": "kloppenheim_01_4k.hdr",
+   "md5": "ff55bd1e31ec57739570a7b3cbbc9d94",
+   "size": 21718354,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "overcast",
+    "low contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "kloppenheim_01_puresky": {
+   "file": "kloppenheim_01_puresky_4k.hdr",
+   "md5": "6f090dd65ba66ab4fa1120151653cd8f",
+   "size": 12968721,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "overcast",
+    "low contrast",
+    "natural light",
+    "pure skies"
+   ],
+   "authors": [
+    "Greg Zaal",
+    "Jarod Guest"
+   ]
+  },
+  "kloppenheim_03": {
+   "file": "kloppenheim_03_4k.hdr",
+   "md5": "7357060cc6e8cbaba22b65c19d6752dc",
+   "size": 24723647,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "midday",
+    "partly cloudy",
+    "medium contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "kloppenheim_03_puresky": {
+   "file": "kloppenheim_03_puresky_4k.hdr",
+   "md5": "09c9e57a51e6eed81ac70e194d58eab2",
+   "size": 19682492,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "midday",
+    "partly cloudy",
+    "medium contrast",
+    "natural light",
+    "pure skies"
+   ],
+   "authors": [
+    "Greg Zaal",
+    "Jarod Guest"
+   ]
+  },
+  "kloppenheim_05": {
+   "file": "kloppenheim_05_4k.hdr",
+   "md5": "6c9f1f4a7c0973ed295315b499586713",
+   "size": 23441531,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "midday",
+    "partly cloudy",
+    "high contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "kloppenheim_05_puresky": {
+   "file": "kloppenheim_05_puresky_4k.hdr",
+   "md5": "7e626c52b9566fea733485bcf12bd5e3",
+   "size": 16098667,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "midday",
+    "partly cloudy",
+    "high contrast",
+    "natural light",
+    "pure skies"
+   ],
+   "authors": [
+    "Greg Zaal",
+    "Jarod Guest"
+   ]
+  },
+  "kloppenheim_06": {
+   "file": "kloppenheim_06_4k.hdr",
+   "md5": "d46df97887adb3691a12ba50941e0b83",
+   "size": 23526002,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "low contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "kloppenheim_06_puresky": {
+   "file": "kloppenheim_06_puresky_4k.hdr",
+   "md5": "63e9826c43b973f8b6ecb07cb6a89227",
+   "size": 17385661,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "low contrast",
+    "natural light",
+    "pure skies"
+   ],
+   "authors": [
+    "Greg Zaal",
+    "Jarod Guest"
+   ]
+  },
+  "lake_pier": {
+   "file": "lake_pier_4k.hdr",
+   "md5": "a594fb60a0428cd333251d92c10f5dc9",
+   "size": 25272796,
+   "categories": [
+    "outdoor",
+    "urban",
+    "natural light",
+    "medium contrast",
+    "low contrast",
+    "sunrise-sunset",
+    "skies",
+    "partly cloudy"
+   ],
+   "authors": [
+    "Alexander Scholten"
+   ]
+  },
+  "lakes": {
+   "file": "lakes_4k.hdr",
+   "md5": "89c6f6315d1ba9f30cc5e0819bdbb3fa",
+   "size": 24329303,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "high contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Sergej Majboroda"
+   ]
+  },
+  "learner_park": {
+   "file": "learner_park_4k.hdr",
+   "md5": "6313ddc12f6b79fcf39733e92a4d1cfc",
+   "size": 25723433,
+   "categories": [
+    "outdoor",
+    "skies",
+    "urban",
+    "sunrise-sunset",
+    "partly cloudy",
+    "low contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "lenong_1": {
+   "file": "lenong_1_4k.hdr",
+   "md5": "ba4879914982dc51337e6e1a618eb57e",
+   "size": 25886975,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "morning-afternoon",
+    "overcast",
+    "low contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "lenong_2": {
+   "file": "lenong_2_4k.hdr",
+   "md5": "65fdd591442d1b4ae015e93ea7825601",
+   "size": 24521441,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "clear",
+    "sunrise-sunset",
+    "high contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "lenong_3": {
+   "file": "lenong_3_4k.hdr",
+   "md5": "1f5ed8d4499538944ef19404442343c8",
+   "size": 25660055,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "midday",
+    "overcast",
+    "low contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "lilienstein": {
+   "file": "lilienstein_4k.hdr",
+   "md5": "2b836bd5be6f0bdf965dcc2fbd81f15b",
+   "size": 27890163,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "medium contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Andreas Mischok"
+   ]
+  },
+  "limpopo_golf_course": {
+   "file": "limpopo_golf_course_4k.hdr",
+   "md5": "115140a9d3cdcdfe58d2069d16d0b0f9",
+   "size": 26179131,
+   "categories": [
+    "natural light",
+    "outdoor",
+    "nature",
+    "partly cloudy",
+    "high contrast",
+    "morning-afternoon",
+    "skies"
+   ],
+   "authors": [
+    "Dimitrios Savva",
+    "Jarod Guest"
+   ]
+  },
+  "lonely_road_afternoon": {
+   "file": "lonely_road_afternoon_4k.hdr",
+   "md5": "90b182925192324136c4bdbbdf1cf538",
+   "size": 26309450,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "clear",
+    "sunrise-sunset",
+    "high contrast"
+   ],
+   "authors": [
+    "Dimitrios Savva",
+    "Jarod Guest"
+   ]
+  },
+  "lonely_road_afternoon_puresky": {
+   "file": "lonely_road_afternoon_puresky_4k.hdr",
+   "md5": "e4ab180cedef85b2eab00564bd209a03",
+   "size": 19078891,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "clear",
+    "sunrise-sunset",
+    "high contrast",
+    "pure skies"
+   ],
+   "authors": [
+    "Dimitrios Savva",
+    "Jarod Guest"
+   ]
+  },
+  "lot_01": {
+   "file": "lot_01_4k.hdr",
+   "md5": "6a7720d5b16b85bb3914a1ff646a5846",
+   "size": 23853912,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "low contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Philip Modin"
+   ]
+  },
+  "ludwikowice_farmland": {
+   "file": "ludwikowice_farmland_4k.hdr",
+   "md5": "35a2d8df756195a65dae78ea3c67e6ea",
+   "size": 25662985,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "partly cloudy",
+    "medium contrast",
+    "morning-afternoon"
+   ],
+   "authors": [
+    "Grzegorz Wronkowski"
+   ]
+  },
+  "magalies_field_sunset": {
+   "file": "magalies_field_sunset_4k.hdr",
+   "md5": "e5fe5bf43037bf25847452d767960aa0",
+   "size": 26859570,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "clear",
+    "sunrise-sunset",
+    "low contrast"
+   ],
+   "authors": [
+    "Dimitrios Savva",
+    "Jarod Guest"
+   ]
+  },
+  "malagas_ferry_road": {
+   "file": "malagas_ferry_road_4k.hdr",
+   "md5": "c87097edfe0b80852b747bf06fd2036e",
+   "size": 25365885,
+   "categories": [
+    "outdoor",
+    "nature",
+    "natural light",
+    "high contrast",
+    "partly cloudy",
+    "morning-afternoon",
+    "skies"
+   ],
+   "authors": [
+    "Jenelle van Heerden"
+   ]
+  },
+  "mealie_road": {
+   "file": "mealie_road_4k.hdr",
+   "md5": "08fe1a72a981674360c7b450aa662186",
+   "size": 25669917,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "clear",
+    "high contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "minedump_flats": {
+   "file": "minedump_flats_4k.hdr",
+   "md5": "1254c1e1831b485bb648ad6694153806",
+   "size": 25463598,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "partly cloudy",
+    "medium contrast",
+    "sunrise-sunset"
+   ],
+   "authors": [
+    "Dimitrios Savva",
+    "Jarod Guest"
+   ]
+  },
+  "misty_farm_road": {
+   "file": "misty_farm_road_4k.hdr",
+   "md5": "59a8b716d3ee9cc157d80a317bb02519",
+   "size": 25086752,
+   "categories": [
+    "natural light",
+    "outdoor",
+    "nature",
+    "overcast",
+    "low contrast",
+    "morning-afternoon",
+    "skies"
+   ],
+   "authors": [
+    "Alexander Scholten"
+   ]
+  },
+  "mpumalanga_veld": {
+   "file": "mpumalanga_veld_4k.hdr",
+   "md5": "ff4eac34d62aae856096eb7eac2c4407",
+   "size": 26478536,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "clear",
+    "high contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "mpumalanga_veld_puresky": {
+   "file": "mpumalanga_veld_puresky_4k.hdr",
+   "md5": "5057669f9f158fe4217f1010abc0ac9c",
+   "size": 17467862,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "clear",
+    "high contrast",
+    "natural light",
+    "pure skies"
+   ],
+   "authors": [
+    "Greg Zaal",
+    "Jarod Guest"
+   ]
+  },
+  "mud_road": {
+   "file": "mud_road_4k.hdr",
+   "md5": "712bee843d2bc29f76e30ff005d8caf6",
+   "size": 25146265,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "midday",
+    "overcast",
+    "low contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Sergey Rudavin"
+   ]
+  },
+  "mud_road_puresky": {
+   "file": "mud_road_puresky_4k.hdr",
+   "md5": "b0b8bb4a381e5496ea8c16b42ff978db",
+   "size": 16448505,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "midday",
+    "overcast",
+    "low contrast",
+    "natural light",
+    "pure skies"
+   ],
+   "authors": [
+    "Sergey Rudavin",
+    "Jarod Guest"
+   ]
+  },
+  "museumplein": {
+   "file": "museumplein_4k.hdr",
+   "md5": "03c70091f59050b44a25f8c8c41d681b",
+   "size": 25553748,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "urban",
+    "morning-afternoon",
+    "partly cloudy",
+    "medium contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "noga": {
+   "file": "noga_4k.hdr",
+   "md5": "680707975c35d305d5d685b6695de6b4",
+   "size": 27108408,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "clear",
+    "high contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "noon_grass": {
+   "file": "noon_grass_4k.hdr",
+   "md5": "d382ac8882dbcc0f4aa994ff13e7d61d",
+   "size": 25352937,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "midday",
+    "clear",
+    "high contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "oberer_kuhberg": {
+   "file": "oberer_kuhberg_4k.hdr",
+   "md5": "c56721476388bd234fde0dc9762b1616",
+   "size": 27461706,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "morning-afternoon",
+    "partly cloudy",
+    "high contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Andreas Mischok"
+   ]
+  },
+  "old_outdoor_theater": {
+   "file": "old_outdoor_theater_4k.hdr",
+   "md5": "77e33ce516b55729b94ce2956e301391",
+   "size": 24499837,
+   "categories": [
+    "outdoor",
+    "skies",
+    "urban",
+    "midday",
+    "partly cloudy",
+    "high contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Sergej Majboroda"
+   ]
+  },
+  "ostrich_road": {
+   "file": "ostrich_road_4k.hdr",
+   "md5": "46c147c64970b906f8da60d8a2f0073a",
+   "size": 26314133,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "morning-afternoon",
+    "partly cloudy",
+    "low contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal",
+    "Rico Cilliers"
+   ]
+  },
+  "ouchy_pier": {
+   "file": "ouchy_pier_4k.hdr",
+   "md5": "b9b865fcffafb829a45d9eec61b842b8",
+   "size": 25930956,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "partly cloudy",
+    "overcast",
+    "skies",
+    "low contrast",
+    "morning-afternoon"
+   ],
+   "authors": [
+    "Alexander Scholten"
+   ]
+  },
+  "overcast_soil": {
+   "file": "overcast_soil_4k.hdr",
+   "md5": "1fa7fd3340f64ec4c01e53e62e22fe3b",
+   "size": 25480313,
+   "categories": [
+    "outdoor",
+    "skies",
+    "natural light",
+    "nature",
+    "low contrast",
+    "overcast",
+    "morning-afternoon"
+   ],
+   "authors": [
+    "Sergej Majboroda"
+   ]
+  },
+  "overcast_soil_2": {
+   "file": "overcast_soil_2_4k.hdr",
+   "md5": "20b14df624063e049860bca0e72d1478",
+   "size": 25919199,
+   "categories": [
+    "outdoor",
+    "skies",
+    "natural light",
+    "nature",
+    "low contrast",
+    "overcast",
+    "morning-afternoon"
+   ],
+   "authors": [
+    "Sergej Majboroda"
+   ]
+  },
+  "overcast_soil_puresky": {
+   "file": "overcast_soil_puresky_4k.hdr",
+   "md5": "8c05e24908d99a6c4c5c1a63d753df3f",
+   "size": 16949123,
+   "categories": [
+    "outdoor",
+    "skies",
+    "natural light",
+    "nature",
+    "low contrast",
+    "overcast",
+    "morning-afternoon",
+    "pure skies"
+   ],
+   "authors": [
+    "Jarod Guest",
+    "Sergej Majboroda"
+   ]
+  },
+  "passendorf_snow": {
+   "file": "passendorf_snow_4k.hdr",
+   "md5": "765352703eef3bedd445c8afdf445262",
+   "size": 23554195,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "high contrast",
+    "skies",
+    "clear",
+    "morning-afternoon"
+   ],
+   "authors": [
+    "Grzegorz Wronkowski"
+   ]
+  },
+  "pisztyk": {
+   "file": "pisztyk_4k.hdr",
+   "md5": "71782dc42a78622c27d12665fe7fdc46",
+   "size": 25509877,
+   "categories": [
+    "natural light",
+    "nature",
+    "outdoor",
+    "skies",
+    "sunrise-sunset",
+    "partly cloudy",
+    "high contrast"
+   ],
+   "authors": [
+    "Grzegorz Wronkowski"
+   ]
+  },
+  "pizzo_pernice": {
+   "file": "pizzo_pernice_4k.hdr",
+   "md5": "aefc30e7b795661997f9c58f6f450877",
+   "size": 25067488,
+   "categories": [
+    "natural light",
+    "outdoor",
+    "nature",
+    "high contrast",
+    "skies",
+    "clear",
+    "midday"
+   ],
+   "authors": [
+    "Andreas Mischok"
+   ]
+  },
+  "pizzo_pernice_puresky": {
+   "file": "pizzo_pernice_puresky_4k.hdr",
+   "md5": "70d5b689a0ffd55c665c86205e7df893",
+   "size": 18266153,
+   "categories": [
+    "natural light",
+    "outdoor",
+    "nature",
+    "high contrast",
+    "skies",
+    "clear",
+    "midday",
+    "pure skies"
+   ],
+   "authors": [
+    "Andreas Mischok",
+    "Jarod Guest"
+   ]
+  },
+  "plains_sunset": {
+   "file": "plains_sunset_4k.hdr",
+   "md5": "84aff9dd96885e427721dab5fb36a3e8",
+   "size": 26801322,
+   "categories": [
+    "natural light",
+    "nature",
+    "outdoor",
+    "skies",
+    "clear",
+    "low contrast",
+    "sunrise-sunset"
+   ],
+   "authors": [
+    "Dimitrios Savva",
+    "Jarod Guest"
+   ]
+  },
+  "poolbeg": {
+   "file": "poolbeg_4k.hdr",
+   "md5": "137e8a307e9206324687ec6c021e321c",
+   "size": 26263187,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "partly cloudy",
+    "high contrast",
+    "midday"
+   ],
+   "authors": [
+    "Savva Zakharov"
+   ]
+  },
+  "quarry_01": {
+   "file": "quarry_01_4k.hdr",
+   "md5": "a5396f4e17c350511cb6545503a68fea",
+   "size": 24946177,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "clear",
+    "high contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Sergej Majboroda"
+   ]
+  },
+  "quarry_01_puresky": {
+   "file": "quarry_01_puresky_4k.hdr",
+   "md5": "120d01454fbbea370af90b62cce62516",
+   "size": 18481884,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "clear",
+    "high contrast",
+    "natural light",
+    "pure skies"
+   ],
+   "authors": [
+    "Jarod Guest",
+    "Sergej Majboroda"
+   ]
+  },
+  "quarry_02": {
+   "file": "quarry_02_4k.hdr",
+   "md5": "907b9c44f0a3878f1db7a6fa085a1752",
+   "size": 24536105,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "midday",
+    "partly cloudy",
+    "high contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Sergej Majboroda"
+   ]
+  },
+  "quarry_03": {
+   "file": "quarry_03_4k.hdr",
+   "md5": "9773ac15412a45ad0d14e218cc75231d",
+   "size": 25433264,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "morning-afternoon",
+    "partly cloudy",
+    "high contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Sergej Majboroda"
+   ]
+  },
+  "quarry_04": {
+   "file": "quarry_04_4k.hdr",
+   "md5": "47927d5c0bac7e4003d9b820532e2c85",
+   "size": 24298113,
+   "categories": [
+    "outdoor",
+    "skies",
+    "sunrise-sunset",
+    "low contrast",
+    "partly cloudy",
+    "natural light",
+    "nature"
+   ],
+   "authors": [
+    "Sergej Majboroda"
+   ]
+  },
+  "quarry_04_puresky": {
+   "file": "quarry_04_puresky_4k.hdr",
+   "md5": "9afcd38260e6a32093813841d2eb4ff7",
+   "size": 16523415,
+   "categories": [
+    "outdoor",
+    "skies",
+    "sunrise-sunset",
+    "low contrast",
+    "partly cloudy",
+    "natural light",
+    "nature",
+    "pure skies"
+   ],
+   "authors": [
+    "Jarod Guest",
+    "Sergej Majboroda"
+   ]
+  },
+  "quarry_cloudy": {
+   "file": "quarry_cloudy_4k.hdr",
+   "md5": "78978eaf264dfb55842dd8d63dc45b5f",
+   "size": 25533784,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "partly cloudy",
+    "low contrast",
+    "morning-afternoon",
+    "midday"
+   ],
+   "authors": [
+    "Dimitrios Savva",
+    "Jarod Guest"
+   ]
+  },
+  "qwantani": {
+   "file": "qwantani_4k.hdr",
+   "md5": "aaf35656919f2202546c12b3365aae6d",
+   "size": 25312211,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "morning-afternoon",
+    "clear",
+    "high contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "qwantani_afternoon": {
+   "file": "qwantani_afternoon_4k.hdr",
+   "md5": "a512ce60ecd301025f8a0989194e210e",
+   "size": 24322431,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "clear",
+    "high contrast",
+    "morning-afternoon"
+   ],
+   "authors": [
+    "Greg Zaal",
+    "Jarod Guest"
+   ]
+  },
+  "qwantani_afternoon_puresky": {
+   "file": "qwantani_afternoon_puresky_4k.hdr",
+   "md5": "a43d4ae827832848c5bbe6234741c6d6",
+   "size": 17665729,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "clear",
+    "high contrast",
+    "morning-afternoon",
+    "pure skies"
+   ],
+   "authors": [
+    "Greg Zaal",
+    "Jarod Guest"
+   ]
+  },
+  "qwantani_dawn": {
+   "file": "qwantani_dawn_4k.hdr",
+   "md5": "c2642d787864dc543a09600b24612c37",
+   "size": 25141326,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "clear",
+    "low contrast",
+    "sunrise-sunset"
+   ],
+   "authors": [
+    "Greg Zaal",
+    "Jarod Guest"
+   ]
+  },
+  "qwantani_dawn_puresky": {
+   "file": "qwantani_dawn_puresky_4k.hdr",
+   "md5": "72ff80818581b8c72817295b1b0a6321",
+   "size": 16973138,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "clear",
+    "low contrast",
+    "sunrise-sunset",
+    "pure skies"
+   ],
+   "authors": [
+    "Greg Zaal",
+    "Jarod Guest"
+   ]
+  },
+  "qwantani_dusk_1": {
+   "file": "qwantani_dusk_1_4k.hdr",
+   "md5": "5263388a13106530405381af65b2c185",
+   "size": 24485068,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "low contrast",
+    "partly cloudy",
+    "clear",
+    "skies",
+    "sunrise-sunset"
+   ],
+   "authors": [
+    "Greg Zaal",
+    "Jarod Guest"
+   ]
+  },
+  "qwantani_dusk_1_puresky": {
+   "file": "qwantani_dusk_1_puresky_4k.hdr",
+   "md5": "efb42f6bb2e82b59dcba13eab44500f1",
+   "size": 15803347,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "low contrast",
+    "partly cloudy",
+    "clear",
+    "skies",
+    "sunrise-sunset",
+    "pure skies"
+   ],
+   "authors": [
+    "Greg Zaal",
+    "Jarod Guest"
+   ]
+  },
+  "qwantani_dusk_2": {
+   "file": "qwantani_dusk_2_4k.hdr",
+   "md5": "9f64c80a984908cb819723f7b3ed41d0",
+   "size": 26034847,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "clear",
+    "low contrast",
+    "sunrise-sunset",
+    "partly cloudy"
+   ],
+   "authors": [
+    "Greg Zaal",
+    "Jarod Guest"
+   ]
+  },
+  "qwantani_dusk_2_puresky": {
+   "file": "qwantani_dusk_2_puresky_4k.hdr",
+   "md5": "a37e1a2ff49dea91e8be7a83f219557e",
+   "size": 17976514,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "clear",
+    "low contrast",
+    "sunrise-sunset",
+    "partly cloudy",
+    "pure skies"
+   ],
+   "authors": [
+    "Greg Zaal",
+    "Jarod Guest"
+   ]
+  },
+  "qwantani_late_afternoon": {
+   "file": "qwantani_late_afternoon_4k.hdr",
+   "md5": "9d3836829ff3e9a5bb52a99da302f37b",
+   "size": 24874932,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "high contrast",
+    "morning-afternoon",
+    "clear"
+   ],
+   "authors": [
+    "Greg Zaal",
+    "Jarod Guest"
+   ]
+  },
+  "qwantani_late_afternoon_puresky": {
+   "file": "qwantani_late_afternoon_puresky_4k.hdr",
+   "md5": "28a8bf5589bca52165426c8dcf043839",
+   "size": 17745266,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "high contrast",
+    "morning-afternoon",
+    "clear",
+    "pure skies"
+   ],
+   "authors": [
+    "Greg Zaal",
+    "Jarod Guest"
+   ]
+  },
+  "qwantani_mid_morning": {
+   "file": "qwantani_mid_morning_4k.hdr",
+   "md5": "422818a5b1a7fd9f35aa766e41b58b29",
+   "size": 24903398,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "high contrast",
+    "morning-afternoon",
+    "clear"
+   ],
+   "authors": [
+    "Greg Zaal",
+    "Jarod Guest"
+   ]
+  },
+  "qwantani_mid_morning_puresky": {
+   "file": "qwantani_mid_morning_puresky_4k.hdr",
+   "md5": "e403ba6805b2e6b7da51a13a4aaab898",
+   "size": 17520241,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "high contrast",
+    "morning-afternoon",
+    "clear",
+    "pure skies"
+   ],
+   "authors": [
+    "Greg Zaal",
+    "Jarod Guest"
+   ]
+  },
+  "qwantani_morning": {
+   "file": "qwantani_morning_4k.hdr",
+   "md5": "e5a91ffab463a3123fb75f1fd35ae468",
+   "size": 24980073,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "clear",
+    "high contrast",
+    "morning-afternoon"
+   ],
+   "authors": [
+    "Jarod Guest"
+   ]
+  },
+  "qwantani_morning_puresky": {
+   "file": "qwantani_morning_puresky_4k.hdr",
+   "md5": "b065d32bfc96c2a87f0547bd06ba30f5",
+   "size": 17738688,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "clear",
+    "high contrast",
+    "morning-afternoon",
+    "pure skies"
+   ],
+   "authors": [
+    "Jarod Guest"
+   ]
+  },
+  "qwantani_noon": {
+   "file": "qwantani_noon_4k.hdr",
+   "md5": "399a172571ebc367ad0b0db59fcd9889",
+   "size": 24051373,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "high contrast",
+    "midday",
+    "clear"
+   ],
+   "authors": [
+    "Greg Zaal",
+    "Jarod Guest"
+   ]
+  },
+  "qwantani_noon_puresky": {
+   "file": "qwantani_noon_puresky_4k.hdr",
+   "md5": "bc1b8591bb17f5e3896729ff92b2e74d",
+   "size": 17857544,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "high contrast",
+    "midday",
+    "clear",
+    "pure skies"
+   ],
+   "authors": [
+    "Greg Zaal",
+    "Jarod Guest"
+   ]
+  },
+  "qwantani_puresky": {
+   "file": "qwantani_puresky_4k.hdr",
+   "md5": "94c077ffc29d6f36a94eb84ba0c862b0",
+   "size": 17919364,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "morning-afternoon",
+    "clear",
+    "high contrast",
+    "natural light",
+    "pure skies"
+   ],
+   "authors": [
+    "Greg Zaal",
+    "Jarod Guest"
+   ]
+  },
+  "qwantani_sunrise": {
+   "file": "qwantani_sunrise_4k.hdr",
+   "md5": "c4a17d6197a0923488e77ff5e1fdeac0",
+   "size": 25235564,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "clear",
+    "low contrast",
+    "sunrise-sunset"
+   ],
+   "authors": [
+    "Greg Zaal",
+    "Jarod Guest"
+   ]
+  },
+  "qwantani_sunrise_puresky": {
+   "file": "qwantani_sunrise_puresky_4k.hdr",
+   "md5": "201d05f722c5a4c43e5bd476abc5cb2b",
+   "size": 16880600,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "clear",
+    "low contrast",
+    "sunrise-sunset",
+    "pure skies"
+   ],
+   "authors": [
+    "Greg Zaal",
+    "Jarod Guest"
+   ]
+  },
+  "qwantani_sunset": {
+   "file": "qwantani_sunset_4k.hdr",
+   "md5": "fd625a63676faea51242623cbd0314c1",
+   "size": 24736295,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "medium contrast",
+    "sunrise-sunset",
+    "partly cloudy"
+   ],
+   "authors": [
+    "Greg Zaal",
+    "Jarod Guest"
+   ]
+  },
+  "qwantani_sunset_puresky": {
+   "file": "qwantani_sunset_puresky_4k.hdr",
+   "md5": "8db17d46ba7957eb5d06d79d6da93f56",
+   "size": 16890545,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "medium contrast",
+    "sunrise-sunset",
+    "partly cloudy",
+    "pure skies"
+   ],
+   "authors": [
+    "Greg Zaal",
+    "Jarod Guest"
+   ]
+  },
+  "railway_bridges": {
+   "file": "railway_bridges_4k.hdr",
+   "md5": "7703d1f84009026e1da14b4be33a08a1",
+   "size": 25911846,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "clear",
+    "high contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Sergej Majboroda"
+   ]
+  },
+  "reichstag_1": {
+   "file": "reichstag_1_4k.hdr",
+   "md5": "4e627708d898501124ff8894272f42af",
+   "size": 25355669,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "urban",
+    "midday",
+    "overcast",
+    "low contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "resting_place": {
+   "file": "resting_place_4k.hdr",
+   "md5": "54e4afc07ce6e7773dc8d5aea9f2ae27",
+   "size": 25759857,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "partly cloudy",
+    "skies",
+    "high contrast",
+    "morning-afternoon"
+   ],
+   "authors": [
+    "Sergej Majboroda"
+   ]
+  },
+  "rocky_ridge": {
+   "file": "rocky_ridge_4k.hdr",
+   "md5": "4ef44f61e35a2818bae251893448649c",
+   "size": 25393980,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "medium contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "rocky_ridge_puresky": {
+   "file": "rocky_ridge_puresky_4k.hdr",
+   "md5": "82a9fe5e7184408d7da4821401b54c26",
+   "size": 18336135,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "medium contrast",
+    "natural light",
+    "pure skies"
+   ],
+   "authors": [
+    "Greg Zaal",
+    "Jarod Guest"
+   ]
+  },
+  "rogland_overcast": {
+   "file": "rogland_overcast_4k.hdr",
+   "md5": "13e63d14f5132ff9e3362a1e8802781b",
+   "size": 24583900,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "overcast",
+    "low contrast",
+    "morning-afternoon",
+    "collection: namaqualand"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "rogland_sunset": {
+   "file": "rogland_sunset_4k.hdr",
+   "md5": "fbfb398e71c6863e3259fd68396fc6e4",
+   "size": 25606659,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "clear",
+    "high contrast",
+    "sunrise-sunset",
+    "collection: namaqualand"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "rolling_hills": {
+   "file": "rolling_hills_4k.hdr",
+   "md5": "2c2dd50495a3bc7de97d9cccba1999d3",
+   "size": 24371067,
+   "categories": [
+    "natural light",
+    "outdoor",
+    "nature",
+    "high contrast",
+    "clear",
+    "sunrise-sunset",
+    "skies"
+   ],
+   "authors": [
+    "Dimitrios Savva",
+    "Jarod Guest"
+   ]
+  },
+  "rooitou_park": {
+   "file": "rooitou_park_4k.hdr",
+   "md5": "c87be0dfb19047eeb45deb6a5c3d26eb",
+   "size": 26755875,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "clear",
+    "high contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "rosendal_mountain_midmorning": {
+   "file": "rosendal_mountain_midmorning_4k.hdr",
+   "md5": "19a85d91c27a90b8f0ab8a5b468f1bb5",
+   "size": 26569999,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "clear",
+    "skies",
+    "high contrast",
+    "midday"
+   ],
+   "authors": [
+    "Dimitrios Savva",
+    "Jarod Guest"
+   ]
+  },
+  "rosendal_park_sunset": {
+   "file": "rosendal_park_sunset_4k.hdr",
+   "md5": "2677e6f1fb03f7fcde5839bc39d6f31e",
+   "size": 26314373,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "clear",
+    "skies",
+    "low contrast",
+    "sunrise-sunset"
+   ],
+   "authors": [
+    "Dimitrios Savva",
+    "Jarod Guest"
+   ]
+  },
+  "rosendal_park_sunset_puresky": {
+   "file": "rosendal_park_sunset_puresky_4k.hdr",
+   "md5": "844d7d3d3bd25b29b4a28275aa6aa929",
+   "size": 20435289,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "clear",
+    "skies",
+    "low contrast",
+    "sunrise-sunset",
+    "pure skies"
+   ],
+   "authors": [
+    "Dimitrios Savva",
+    "Jarod Guest"
+   ]
+  },
+  "rosendal_plains_1": {
+   "file": "rosendal_plains_1_4k.hdr",
+   "md5": "ba69e8558978cfe8c30a8e3f84ba424c",
+   "size": 26983704,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "partly cloudy",
+    "skies",
+    "high contrast",
+    "midday"
+   ],
+   "authors": [
+    "Dimitrios Savva",
+    "Jarod Guest"
+   ]
+  },
+  "rosendal_plains_2": {
+   "file": "rosendal_plains_2_4k.hdr",
+   "md5": "5915c319fb39c769edcbd0abd73c2c17",
+   "size": 26091072,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "partly cloudy",
+    "skies",
+    "high contrast",
+    "midday"
+   ],
+   "authors": [
+    "Dimitrios Savva",
+    "Jarod Guest"
+   ]
+  },
+  "round_platform": {
+   "file": "round_platform_4k.hdr",
+   "md5": "30a31871b81f4c6170eb72dda80c7998",
+   "size": 24921744,
+   "categories": [
+    "outdoor",
+    "skies",
+    "urban",
+    "morning-afternoon",
+    "overcast",
+    "low contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Sergej Majboroda"
+   ]
+  },
+  "ruckenkreuz": {
+   "file": "ruckenkreuz_4k.hdr",
+   "md5": "9b9ba5fe5c7da99f009854ab436ec2ca",
+   "size": 27184124,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "midday",
+    "overcast",
+    "low contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Andreas Mischok"
+   ]
+  },
+  "rural_asphalt_road": {
+   "file": "rural_asphalt_road_4k.hdr",
+   "md5": "df0bf4d6b1d983d861b7d52b526e8c26",
+   "size": 22931434,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "partly cloudy",
+    "high contrast",
+    "midday"
+   ],
+   "authors": [
+    "Alexander Scholten"
+   ]
+  },
+  "rural_evening_road": {
+   "file": "rural_evening_road_4k.hdr",
+   "md5": "c16e423f1beb640201e072eda4a06fbf",
+   "size": 23764134,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "partly cloudy",
+    "low contrast",
+    "sunrise-sunset"
+   ],
+   "authors": [
+    "Alexander Scholten"
+   ]
+  },
+  "rural_landscape": {
+   "file": "rural_landscape_4k.hdr",
+   "md5": "48c1f210d81fadfa07a4bcc99cd314fe",
+   "size": 25907203,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "low contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Sergej Majboroda"
+   ]
+  },
+  "rural_winter_roadside": {
+   "file": "rural_winter_roadside_4k.hdr",
+   "md5": "4ab558990256cfae15079e83946f6853",
+   "size": 26492240,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "low contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Sergej Majboroda"
+   ]
+  },
+  "rustig_koppie": {
+   "file": "rustig_koppie_4k.hdr",
+   "md5": "446a7aeb18d06e7ec62ead9782461285",
+   "size": 23059423,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "partly cloudy",
+    "morning-afternoon",
+    "high contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "rustig_koppie_puresky": {
+   "file": "rustig_koppie_puresky_4k.hdr",
+   "md5": "499abd33d77b000b80a7ce024fc72ec2",
+   "size": 15257521,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "partly cloudy",
+    "morning-afternoon",
+    "high contrast",
+    "natural light",
+    "pure skies"
+   ],
+   "authors": [
+    "Greg Zaal",
+    "Jarod Guest"
+   ]
+  },
+  "safari_sunset": {
+   "file": "safari_sunset_4k.hdr",
+   "md5": "4dd1121ae2da1bf8d9372a1d5d7a31a5",
+   "size": 26377434,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "sunrise-sunset",
+    "clear",
+    "low contrast",
+    "skies"
+   ],
+   "authors": [
+    "Dimitrios Savva",
+    "Jarod Guest"
+   ]
+  },
+  "scythian_tombs": {
+   "file": "scythian_tombs_4k.hdr",
+   "md5": "47efaeca3ed7d1e1b6e11d0c58d5f5c4",
+   "size": 25487436,
+   "categories": [
+    "natural light",
+    "outdoor",
+    "nature",
+    "partly cloudy",
+    "low contrast",
+    "skies",
+    "sunrise-sunset"
+   ],
+   "authors": [
+    "Sergej Majboroda"
+   ]
+  },
+  "scythian_tombs_2": {
+   "file": "scythian_tombs_2_4k.hdr",
+   "md5": "79f9fdafe18f360281323dcc1e11ffed",
+   "size": 26208993,
+   "categories": [
+    "natural light",
+    "outdoor",
+    "nature",
+    "partly cloudy",
+    "sunrise-sunset",
+    "medium contrast",
+    "skies"
+   ],
+   "authors": [
+    "Sergej Majboroda"
+   ]
+  },
+  "scythian_tombs_puresky": {
+   "file": "scythian_tombs_puresky_4k.hdr",
+   "md5": "5cac2864223828da9b06121bba33a942",
+   "size": 17770956,
+   "categories": [
+    "natural light",
+    "outdoor",
+    "nature",
+    "partly cloudy",
+    "low contrast",
+    "skies",
+    "sunrise-sunset",
+    "pure skies"
+   ],
+   "authors": [
+    "Jarod Guest",
+    "Sergej Majboroda"
+   ]
+  },
+  "shanghai_riverside": {
+   "file": "shanghai_riverside_4k.hdr",
+   "md5": "bd7da3b2a62cb3282c5524a5818d510b",
+   "size": 25272079,
+   "categories": [
+    "outdoor",
+    "urban",
+    "medium contrast",
+    "sunrise-sunset",
+    "clear",
+    "natural light",
+    "skies"
+   ],
+   "authors": [
+    "Alex Radosnov"
+   ]
+  },
+  "signal_hill_dawn": {
+   "file": "signal_hill_dawn_4k.hdr",
+   "md5": "cec090ba2651ee9b2b93725bcde0bfb9",
+   "size": 22540377,
+   "categories": [
+    "outdoor",
+    "skies",
+    "urban",
+    "sunrise-sunset",
+    "clear",
+    "low contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal",
+    "Rico Cilliers"
+   ]
+  },
+  "simons_town_rocks": {
+   "file": "simons_town_rocks_4k.hdr",
+   "md5": "25c09c5d755c6a28fa98b45017f1b1dc",
+   "size": 24799257,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "morning-afternoon",
+    "partly cloudy",
+    "high contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal",
+    "Rico Cilliers"
+   ]
+  },
+  "skidpan": {
+   "file": "skidpan_4k.hdr",
+   "md5": "1f83f633e2940ae14c203b5ac04180de",
+   "size": 25500306,
+   "categories": [
+    "natural light",
+    "outdoor",
+    "partly cloudy",
+    "low contrast",
+    "morning-afternoon",
+    "urban",
+    "skies"
+   ],
+   "authors": [
+    "Dimitrios Savva",
+    "Jarod Guest"
+   ]
+  },
+  "small_harbor_01": {
+   "file": "small_harbor_01_4k.hdr",
+   "md5": "b09f5f7ba473968878ef7164e915ab6d",
+   "size": 25568357,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "low contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "small_harbor_02": {
+   "file": "small_harbor_02_4k.hdr",
+   "md5": "e90d115ff9a3f8bb839d931db7743371",
+   "size": 25974605,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "low contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "small_harbour_sunset": {
+   "file": "small_harbour_sunset_4k.hdr",
+   "md5": "72c3f651f8bd515aacff57327a6e79bc",
+   "size": 24904563,
+   "categories": [
+    "outdoor",
+    "skies",
+    "natural light",
+    "sunrise-sunset",
+    "nature",
+    "clear",
+    "medium contrast"
+   ],
+   "authors": [
+    "Greg Zaal",
+    "Jarod Guest"
+   ]
+  },
+  "small_rural_road": {
+   "file": "small_rural_road_4k.hdr",
+   "md5": "cb06a8f8508a5958b63c515dfd5c39ce",
+   "size": 25944924,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "midday",
+    "partly cloudy",
+    "low contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Andreas Mischok"
+   ]
+  },
+  "snow_field": {
+   "file": "snow_field_4k.hdr",
+   "md5": "8fd5865462ac03f77c199483dfcd374e",
+   "size": 22449870,
+   "categories": [
+    "natural light",
+    "outdoor",
+    "skies",
+    "overcast",
+    "low contrast",
+    "nature",
+    "morning-afternoon"
+   ],
+   "authors": [
+    "Sergej Majboroda"
+   ]
+  },
+  "snow_field_2": {
+   "file": "snow_field_2_4k.hdr",
+   "md5": "f562c361f72779d38ed708dfd9bf2a88",
+   "size": 22979321,
+   "categories": [
+    "natural light",
+    "outdoor",
+    "nature",
+    "overcast",
+    "low contrast",
+    "morning-afternoon",
+    "skies"
+   ],
+   "authors": [
+    "Sergej Majboroda"
+   ]
+  },
+  "snow_field_2_puresky": {
+   "file": "snow_field_2_puresky_4k.hdr",
+   "md5": "f56779db3629d28b6831921f6c901a91",
+   "size": 16256019,
+   "categories": [
+    "natural light",
+    "outdoor",
+    "nature",
+    "overcast",
+    "low contrast",
+    "morning-afternoon",
+    "skies",
+    "pure skies"
+   ],
+   "authors": [
+    "Jarod Guest",
+    "Sergej Majboroda"
+   ]
+  },
+  "snow_field_puresky": {
+   "file": "snow_field_puresky_4k.hdr",
+   "md5": "5f111edeafa4cc723d78a74901a5c402",
+   "size": 16283255,
+   "categories": [
+    "natural light",
+    "outdoor",
+    "skies",
+    "overcast",
+    "low contrast",
+    "nature",
+    "morning-afternoon",
+    "pure skies"
+   ],
+   "authors": [
+    "Jarod Guest",
+    "Sergej Majboroda"
+   ]
+  },
+  "snowy_field": {
+   "file": "snowy_field_4k.hdr",
+   "md5": "a0d36e02b3f0f71aea00a1d51474da5f",
+   "size": 24077862,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "morning-afternoon",
+    "partly cloudy",
+    "high contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Andreas Mischok"
+   ]
+  },
+  "spiaggia_di_mondello": {
+   "file": "spiaggia_di_mondello_4k.hdr",
+   "md5": "7403bedf13eade20b105ef4743f4dceb",
+   "size": 24922166,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "morning-afternoon",
+    "clear",
+    "high contrast",
+    "natural light",
+    "collection: smugglers_cove"
+   ],
+   "authors": [
+    "Andreas Mischok"
+   ]
+  },
+  "spruit_dawn": {
+   "file": "spruit_dawn_4k.hdr",
+   "md5": "b44ac86171754cdb48254f20a7bd85c0",
+   "size": 23614907,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "clear",
+    "low contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "spruit_sunrise": {
+   "file": "spruit_sunrise_4k.hdr",
+   "md5": "23f339b944907f8d2db87367aab4cdb4",
+   "size": 23830974,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "clear",
+    "high contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "straw_rolls_field_01": {
+   "file": "straw_rolls_field_01_4k.hdr",
+   "md5": "146a901dc9459d660aaa5f53b28b9817",
+   "size": 25932522,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "low contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Sergej Majboroda"
+   ]
+  },
+  "sunflowers": {
+   "file": "sunflowers_4k.hdr",
+   "md5": "ba22252579cdd195f24b26f840dca46d",
+   "size": 26582747,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "midday",
+    "partly cloudy",
+    "high contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Sergej Majboroda"
+   ]
+  },
+  "sunflowers_puresky": {
+   "file": "sunflowers_puresky_4k.hdr",
+   "md5": "7ca3349587930ac40b2eb7720e093839",
+   "size": 21248671,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "midday",
+    "partly cloudy",
+    "high contrast",
+    "natural light",
+    "pure skies"
+   ],
+   "authors": [
+    "Jarod Guest",
+    "Sergej Majboroda"
+   ]
+  },
+  "sunny_rose_garden": {
+   "file": "sunny_rose_garden_4k.hdr",
+   "md5": "f525df7e77f14dd94b6f64bf962acb5e",
+   "size": 26757171,
+   "categories": [
+    "high contrast",
+    "natural light",
+    "nature",
+    "outdoor",
+    "skies",
+    "partly cloudy",
+    "midday"
+   ],
+   "authors": [
+    "Dimitrios Savva",
+    "Jarod Guest"
+   ]
+  },
+  "sunset_fairway": {
+   "file": "sunset_fairway_4k.hdr",
+   "md5": "dc9030de3e2263a434b4c562c785d7d2",
+   "size": 23981095,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "clear",
+    "medium contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "sunset_in_the_chalk_quarry": {
+   "file": "sunset_in_the_chalk_quarry_4k.hdr",
+   "md5": "51c93d8d3724c4d9cd0890359f9333be",
+   "size": 25200966,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "medium contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Sergej Majboroda"
+   ]
+  },
+  "sunset_meadow_path": {
+   "file": "sunset_meadow_path_4k.hdr",
+   "md5": "daeef569a3e51146bcec91cca1c7df0a",
+   "size": 26886653,
+   "categories": [
+    "outdoor",
+    "nature",
+    "natural light",
+    "low contrast",
+    "partly cloudy",
+    "sunrise-sunset",
+    "skies"
+   ],
+   "authors": [
+    "Elvis Posa"
+   ]
+  },
+  "syferfontein_0d_clear": {
+   "file": "syferfontein_0d_clear_4k.hdr",
+   "md5": "58b517d27e48611d182713b4b669580d",
+   "size": 25206267,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "clear",
+    "low contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "syferfontein_0d_clear_puresky": {
+   "file": "syferfontein_0d_clear_puresky_4k.hdr",
+   "md5": "8c829355bb5582fe20784e0b642e4888",
+   "size": 17461890,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "clear",
+    "low contrast",
+    "natural light",
+    "pure skies"
+   ],
+   "authors": [
+    "Greg Zaal",
+    "Jarod Guest"
+   ]
+  },
+  "syferfontein_18d_clear": {
+   "file": "syferfontein_18d_clear_4k.hdr",
+   "md5": "10419b71090c8202d87ad99ca6df0337",
+   "size": 23468748,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "morning-afternoon",
+    "clear",
+    "high contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "syferfontein_18d_clear_puresky": {
+   "file": "syferfontein_18d_clear_puresky_4k.hdr",
+   "md5": "098673729bed2329d63eb9ad36ca5783",
+   "size": 15874861,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "morning-afternoon",
+    "clear",
+    "high contrast",
+    "natural light",
+    "pure skies"
+   ],
+   "authors": [
+    "Greg Zaal",
+    "Jarod Guest"
+   ]
+  },
+  "syferfontein_1d_clear": {
+   "file": "syferfontein_1d_clear_4k.hdr",
+   "md5": "841118f0e20212146fb6dc010a497cb3",
+   "size": 25181111,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "clear",
+    "high contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "syferfontein_1d_clear_puresky": {
+   "file": "syferfontein_1d_clear_puresky_4k.hdr",
+   "md5": "ee4225129fe13573ba4a21677f41639e",
+   "size": 18862383,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "clear",
+    "high contrast",
+    "natural light",
+    "pure skies"
+   ],
+   "authors": [
+    "Greg Zaal",
+    "Jarod Guest"
+   ]
+  },
+  "syferfontein_6d_clear": {
+   "file": "syferfontein_6d_clear_4k.hdr",
+   "md5": "2c6954d615cb98681195a0be9a6cfd23",
+   "size": 25868773,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "clear",
+    "low contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "syferfontein_6d_clear_puresky": {
+   "file": "syferfontein_6d_clear_puresky_4k.hdr",
+   "md5": "f24e6ca684c165f29b5ead34fe1e5655",
+   "size": 18832562,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "clear",
+    "low contrast",
+    "natural light",
+    "pure skies"
+   ],
+   "authors": [
+    "Greg Zaal",
+    "Jarod Guest"
+   ]
+  },
+  "symmetrical_garden": {
+   "file": "symmetrical_garden_4k.hdr",
+   "md5": "2ad5ca7b9e7cb6e5667faa11ac9c66a1",
+   "size": 26545584,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "midday",
+    "partly cloudy",
+    "high contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "table_mountain_1": {
+   "file": "table_mountain_1_4k.hdr",
+   "md5": "316cee842be878f35a5e68347aa66ead",
+   "size": 25376555,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "high contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal",
+    "Rico Cilliers"
+   ]
+  },
+  "table_mountain_1_puresky": {
+   "file": "table_mountain_1_puresky_4k.hdr",
+   "md5": "295692ba4a4494103ce36cb3477f7b1b",
+   "size": 19336378,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "high contrast",
+    "natural light",
+    "pure skies"
+   ],
+   "authors": [
+    "Greg Zaal",
+    "Jarod Guest"
+   ]
+  },
+  "table_mountain_2": {
+   "file": "table_mountain_2_4k.hdr",
+   "md5": "f43b90798994b71586e7e895444bfa2b",
+   "size": 25119032,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "high contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal",
+    "Rico Cilliers"
+   ]
+  },
+  "table_mountain_2_puresky": {
+   "file": "table_mountain_2_puresky_4k.hdr",
+   "md5": "a8159ca0e51b34606fff4fca703f8a21",
+   "size": 19096506,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "high contrast",
+    "natural light",
+    "pure skies"
+   ],
+   "authors": [
+    "Greg Zaal",
+    "Jarod Guest"
+   ]
+  },
+  "the_sky_is_on_fire": {
+   "file": "the_sky_is_on_fire_4k.hdr",
+   "md5": "4ddb5ea0a4fb336ee55acc78e13a0fb4",
+   "size": 23779584,
+   "categories": [
+    "outdoor",
+    "skies",
+    "urban",
+    "sunrise-sunset",
+    "partly cloudy",
+    "medium contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal",
+    "Rico Cilliers"
+   ]
+  },
+  "tiber_island": {
+   "file": "tiber_island_4k.hdr",
+   "md5": "773fa546bb9bde0896b3d32b8fec60a2",
+   "size": 24247319,
+   "categories": [
+    "outdoor",
+    "skies",
+    "urban",
+    "morning-afternoon",
+    "partly cloudy",
+    "high contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal",
+    "Rico Cilliers"
+   ]
+  },
+  "toposcope_sunset": {
+   "file": "toposcope_sunset_4k.hdr",
+   "md5": "16802f7b77e2e42ccb824fe9e6cee2f6",
+   "size": 25034689,
+   "categories": [
+    "outdoor",
+    "nature",
+    "natural light",
+    "low contrast",
+    "clear",
+    "sunrise-sunset",
+    "skies"
+   ],
+   "authors": [
+    "Dario Barresi"
+   ]
+  },
+  "umhlanga_sunrise": {
+   "file": "umhlanga_sunrise_4k.hdr",
+   "md5": "2fb4edf98487fc268b30c643a667916d",
+   "size": 24220047,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "natural light",
+    "low contrast",
+    "collection: smugglers_cove"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "valley_of_desolation": {
+   "file": "valley_of_desolation_4k.hdr",
+   "md5": "d4725859c1b05ca7a25699e4709a582f",
+   "size": 24936132,
+   "categories": [
+    "outdoor",
+    "nature",
+    "natural light",
+    "high contrast",
+    "clear",
+    "morning-afternoon",
+    "skies"
+   ],
+   "authors": [
+    "Dario Barresi"
+   ]
+  },
+  "veld_fire": {
+   "file": "veld_fire_4k.hdr",
+   "md5": "e0a38e013772fdf628a9ab66daf19111",
+   "size": 26754116,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "midday",
+    "clear",
+    "high contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "venice_dawn_1": {
+   "file": "venice_dawn_1_4k.hdr",
+   "md5": "ccc2a241e9f22b48ab0ee13f694c05c6",
+   "size": 22710464,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "urban",
+    "sunrise-sunset",
+    "partly cloudy",
+    "low contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal",
+    "Rico Cilliers"
+   ]
+  },
+  "venice_sunset": {
+   "file": "venice_sunset_4k.hdr",
+   "md5": "a3b4033c7b0cfd19c3e442feabef96db",
+   "size": 22841596,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "urban",
+    "sunrise-sunset",
+    "clear",
+    "medium contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "versveldpas": {
+   "file": "versveldpas_4k.hdr",
+   "md5": "a741d8981dcde6009bbca7cb7024f570",
+   "size": 23621123,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "midday",
+    "clear",
+    "high contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "wasteland_clouds": {
+   "file": "wasteland_clouds_4k.hdr",
+   "md5": "3b27441f19754133aed69f83ce3a3d5b",
+   "size": 26075436,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "medium contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Sergej Majboroda"
+   ]
+  },
+  "wasteland_clouds_puresky": {
+   "file": "wasteland_clouds_puresky_4k.hdr",
+   "md5": "cabbc907e709f4d7ec85934876acc37f",
+   "size": 17626631,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "medium contrast",
+    "natural light",
+    "pure skies"
+   ],
+   "authors": [
+    "Jarod Guest",
+    "Sergej Majboroda"
+   ]
+  },
+  "waterbuck_trail": {
+   "file": "waterbuck_trail_4k.hdr",
+   "md5": "c0fb70f34e2c463406be5d595aa17f2f",
+   "size": 23871799,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "midday",
+    "overcast",
+    "low contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "waterkloof_farm": {
+   "file": "waterkloof_farm_4k.hdr",
+   "md5": "0c4b8c83e6e37633a79b6779d5eb70b1",
+   "size": 26253605,
+   "categories": [
+    "outdoor",
+    "nature",
+    "natural light",
+    "high contrast",
+    "partly cloudy",
+    "skies",
+    "morning-afternoon"
+   ],
+   "authors": [
+    "Jenelle van Heerden"
+   ]
+  },
+  "white_cliff_top": {
+   "file": "white_cliff_top_4k.hdr",
+   "md5": "7b27112b8f6e791140cf22cad89cdb25",
+   "size": 24390121,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "morning-afternoon",
+    "partly cloudy",
+    "high contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal",
+    "Rico Cilliers"
+   ]
+  },
+  "wildflower_field": {
+   "file": "wildflower_field_4k.hdr",
+   "md5": "8a91ac0ceda1b67737c4cc39021f3a1e",
+   "size": 25325120,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "clear",
+    "sunrise-sunset",
+    "skies",
+    "low contrast"
+   ],
+   "authors": [
+    "Alexander Scholten"
+   ]
+  },
+  "winter_lake_01": {
+   "file": "winter_lake_01_4k.hdr",
+   "md5": "bef498be58b569b1410ab3df20219b7f",
+   "size": 24041235,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "low contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Sergej Majboroda"
+   ]
+  },
+  "winter_river": {
+   "file": "winter_river_4k.hdr",
+   "md5": "209288cdcd073e19f88de14f3eb029fa",
+   "size": 23971964,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "morning-afternoon",
+    "partly cloudy",
+    "high contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Sergej Majboroda"
+   ]
+  },
+  "winter_sky": {
+   "file": "winter_sky_4k.hdr",
+   "md5": "389a0239c615fc389f254a3fd0b0c5e2",
+   "size": 26109271,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "morning-afternoon",
+    "clear",
+    "high contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "yellow_field": {
+   "file": "yellow_field_4k.hdr",
+   "md5": "0c2a7bb386b8845592ade1f9e1d4c9c1",
+   "size": 26928488,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "morning-afternoon",
+    "partly cloudy",
+    "high contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "zwartkops_straight_afternoon": {
+   "file": "zwartkops_straight_afternoon_4k.hdr",
+   "md5": "741662598120dcca8b4aadbb5e0f039a",
+   "size": 25160634,
+   "categories": [
+    "outdoor",
+    "urban",
+    "skies",
+    "natural light",
+    "clear",
+    "high contrast",
+    "midday"
+   ],
+   "authors": [
+    "Dimitrios Savva",
+    "Jarod Guest"
+   ]
+  },
+  "zwartkops_straight_morning": {
+   "file": "zwartkops_straight_morning_4k.hdr",
+   "md5": "608a2e6f616e73f960bc879cc910008b",
+   "size": 25762169,
+   "categories": [
+    "outdoor",
+    "urban",
+    "skies",
+    "natural light",
+    "clear",
+    "morning-afternoon",
+    "high contrast"
+   ],
+   "authors": [
+    "Dimitrios Savva",
+    "Jarod Guest"
+   ]
+  },
+  "zwartkops_straight_sunset": {
+   "file": "zwartkops_straight_sunset_4k.hdr",
+   "md5": "1321010cbbd53bb0f9b315e861488fa2",
+   "size": 25399388,
+   "categories": [
+    "outdoor",
+    "urban",
+    "skies",
+    "natural light",
+    "clear",
+    "sunrise-sunset",
+    "low contrast"
+   ],
+   "authors": [
+    "Dimitrios Savva",
+    "Jarod Guest"
+   ]
+  }
+ }
+}

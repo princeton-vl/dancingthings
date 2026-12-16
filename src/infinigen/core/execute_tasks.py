@@ -1,9 +1,14 @@
 # Copyright (C) 2023, Princeton University.
 # This source code is licensed under the BSD 3-Clause license found in the LICENSE file in the root directory of this source tree.
 
+# Authors:
+# - Karhan Kayan: Eevee render task
+# - Stamatis Alexandropoulos: DancingThings additions
+
 import logging
 import os
 import pickle
+import random
 import shutil
 import time
 import typing
@@ -16,6 +21,7 @@ os.environ["OPENCV_IO_ENABLE_OPENEXR"] = "1"  # This must be done BEFORE import 
 
 import bpy
 import gin
+import numpy as np
 from packaging.version import Version
 
 import infinigen.assets.scatters
@@ -32,6 +38,9 @@ from infinigen.core.util.math import int_hash
 from infinigen.core.util.organization import Task
 from infinigen.terrain import Terrain
 from infinigen.tools.export import export_scene, triangulate_meshes
+from infinigen_examples.animate_scene import animate
+from infinigen_examples.dancing_things import sky as sky_cell
+from infinigen_examples.dancing_things import textures
 
 logger = logging.getLogger(__name__)
 
@@ -63,6 +72,189 @@ def render(
         render_image_func(frames_folder=Path(output_folder), camera=camera)
 
 
+def resolve_shutter_table(shutter_table, output_folder):
+    if shutter_table != "auto":
+        return shutter_table
+    path = Path(output_folder).resolve().parent.parent / "shutter_table.json"
+    if not path.exists():
+        raise FileNotFoundError(
+            f"shutter table {path} not found: run through manage_jobs.py --shutter_table, build it with "
+            "infinigen_examples/dancing_things/make_shutter_table.py, or pass render_eevee.shutter_table"
+        )
+    return path
+
+
+def scene_shutter(table_path):
+    """(sharp, shutter) of this scene from a make_shutter_table.py JSON, keyed by the raw --seed string."""
+    import json
+
+    table = json.load(open(table_path))["table"]
+    seed = init.SCENE_SEED_STR
+    if seed not in table:
+        raise KeyError(f"seed {seed} not in shutter table {table_path}")
+    e = table[seed]
+    return bool(e["sharp"]), float(e["shutter"])
+
+
+@gin.configurable
+def render_eevee(
+    scene_seed,
+    output_folder,
+    camera,
+    render_type="full",
+    resample_idx=None,
+    hide_water=False,
+    frame_range=[1, 1],
+    dancing_things=False,
+    shutter_table=None,
+):
+    """Render using the new Eevee API from infinigen2.
+    """
+    import procfunc as pf
+
+    from infinigen2.exporters import render_eevee as eevee_module
+    from infinigen2.exporters.util.blender_render import DisplacementMode
+    from infinigen2.exporters.util.format import ExportType, RenderPass
+
+    if hide_water and "water_fine" in bpy.data.objects:
+        logger.info("Hiding water fine")
+        bpy.data.objects["water_fine"].hide_render = True
+        bpy.data.objects["water_fine"].hide_viewport = True
+    if resample_idx is not None and resample_idx != 0:
+        resample_scene(int_hash((scene_seed, resample_idx)))
+
+    # Wrap the Blender camera as a procfunc CameraObject
+    pf_camera = pf.CameraObject(camera)
+
+    # Get all mesh objects in the scene - wrap them as procfunc objects.
+    # Objects with children are skipped on both paths: procfunc's MeshObject refuses them, and indoor
+    # ceiling lamps carry a point light as a child, so the stock list would fail on such scenes.
+    objects = [
+        pf.MeshObject(obj)
+        for obj in bpy.data.objects
+        if obj.type == "MESH" and not obj.children
+    ]
+
+    frame_start = frame_range[0]
+    frame_end = frame_range[1]
+
+    with Timer("Render Eevee Frames"):
+        if dancing_things:
+            from infinigen.tools.datarelease_toolkit import reorganize_old_framesfolder
+            from infinigen.tools.suffixes import get_suffix
+
+            camrig_id, subcam_id = cam_util.get_id(camera)
+            suffix = get_suffix(
+                dict(cam_rig=camrig_id, resample=0, frame="%f", subcam=subcam_id)
+            )
+            render_kwargs = dict(
+                use_raytracing=True,
+                displacement_mode=DisplacementMode.BUMP,
+                isolate=False,
+            )
+            gt_kwargs = dict(displacement_mode=DisplacementMode.BUMP, isolate=False)
+        else:
+            suffix = "_%f"
+            render_kwargs = {}
+            gt_kwargs = {}
+        if render_type == "full":
+            # Main rendering passes
+            render_passes = [
+                RenderPass(ExportType.IMAGE, Path("Image" + suffix + ".png"), np.uint8),
+            ]
+            motion_blur_shutter = None
+            if dancing_things and shutter_table is not None:
+                sharp, shutter = scene_shutter(
+                    resolve_shutter_table(shutter_table, output_folder)
+                )
+                bpy.context.scene.render.use_motion_blur = not sharp
+                motion_blur_shutter = None if sharp else shutter
+                logger.warning(
+                    "SHUTTER seed=%s sharp=%s shutter=%s use_motion_blur=%s",
+                    init.SCENE_SEED_STR,
+                    sharp,
+                    "off" if sharp else f"{shutter:.3f}",
+                    bpy.context.scene.render.use_motion_blur,
+                )
+            eevee_module.render_eevee(
+                objects=objects,
+                camera=pf_camera,
+                output_folder=Path(output_folder),
+                render_passes=render_passes,
+                frame_start=frame_start,
+                frame_end=frame_end,
+                resolution=(
+                    bpy.context.scene.render.resolution_x,
+                    bpy.context.scene.render.resolution_y,
+                ),
+                motion_blur_shutter=motion_blur_shutter,
+                **render_kwargs,
+            )
+        elif render_type == "flat" or (
+            dancing_things and render_type == "optical_flow"
+        ):
+            # Ground truth rendering passes
+            if dancing_things:
+                gt_render_passes = []
+                if render_type == "flat":
+                    gt_render_passes += [
+                        RenderPass(
+                            ExportType.DEPTH,
+                            Path("Depth" + suffix + ".npy"),
+                            np.float32,
+                        ),
+                        RenderPass(
+                            ExportType.SURFACE_NORMAL,
+                            Path("SurfaceNormal" + suffix + ".npy"),
+                            np.float32,
+                        ),
+                        RenderPass(
+                            ExportType.OBJECT_INDEX,
+                            Path("ObjectIndex" + suffix + ".npy"),
+                            np.uint32,
+                        ),
+                    ]
+                gt_render_passes.append(
+                    RenderPass(
+                        ExportType.OPTICAL_FLOW,
+                        Path("OpticalFlow" + suffix + ".npy"),
+                        np.float32,
+                    )
+                )
+            else:
+                gt_render_passes = [
+                    RenderPass(ExportType.DEPTH, Path("Depth_%f.npy"), np.float32),
+                    RenderPass(
+                        ExportType.SURFACE_NORMAL,
+                        Path("SurfaceNormal_%f.npy"),
+                        np.float32,
+                    ),
+                    RenderPass(
+                        ExportType.OPTICAL_FLOW, Path("OpticalFlow_%f.npy"), np.float32
+                    ),
+                    RenderPass(
+                        ExportType.OBJECT_INDEX, Path("ObjectIndex_%f.npy"), np.uint32
+                    ),
+                ]
+            eevee_module.render_eevee_ground_truth(
+                objects=objects,
+                camera=pf_camera,
+                output_folder=Path(output_folder),
+                render_passes=gt_render_passes,
+                frame_start=frame_start,
+                frame_end=frame_end,
+                resolution=(
+                    bpy.context.scene.render.resolution_x,
+                    bpy.context.scene.render.resolution_y,
+                ),
+                **gt_kwargs,
+            )
+        else:
+            raise ValueError(f"Unknown render_type: {render_type}")
+    if dancing_things:
+        reorganize_old_framesfolder(Path(output_folder))
+
+
 def is_static(obj):
     while True:
         if obj.name.startswith("scatter:"):
@@ -72,6 +264,13 @@ def is_static(obj):
         if obj.constraints is not None and len(obj.constraints) > 0:
             return False
         if obj.animation_data is not None:
+            return False
+        if (
+            obj.data is not None
+            and hasattr(obj.data, "shape_keys")
+            and obj.data.shape_keys is not None
+            and obj.data.shape_keys.animation_data is not None
+        ):
             return False
         for modifier in obj.modifiers:
             if modifier.type == "NODES":
@@ -207,6 +406,9 @@ def execute_tasks(
     dryrun=False,
     optimize_terrain_diskusage=False,
     point_trajectory_src_frame=1,
+    dancing_things=False,
+    simpleproc_style_textures=False,
+    sky=False,
 ):
     if input_folder != output_folder:
         if reset_assets:
@@ -291,6 +493,16 @@ def execute_tasks(
 
     group_collections()
 
+    # DancingThings (configs_indoor/dancing_things.gin): camera flight, rigid motion and SPD deformation of the movers and the cell's procedural textures.
+    if Task.Populate in task and dancing_things:
+        random.seed(int_hash((scene_seed, "animate")))
+        np.random.seed(int_hash((scene_seed, "animate")))
+        animate(camera_rigs, spd_seed=int_hash((scene_seed, "spd_deform")))
+        if simpleproc_style_textures:
+            textures.apply()
+        if sky:
+            sky_cell.apply(camera_rigs, output_folder)
+
     if input_folder is not None and input_folder != output_folder:
         for mesh in os.listdir(input_folder):
             if (
@@ -322,6 +534,7 @@ def execute_tasks(
 
     if need_terrain_processing and (
         Task.Render in task
+        or Task.RenderEevee in task
         or Task.GroundTruth in task
         or Task.MeshSave in task
         or Task.Export in task
@@ -340,6 +553,15 @@ def execute_tasks(
             output_folder=output_folder,
             camera=active_camera,
             resample_idx=resample_idx,
+        )
+
+    if Task.RenderEevee in task:
+        render_eevee(
+            scene_seed,
+            output_folder=output_folder,
+            camera=active_camera,
+            resample_idx=resample_idx,
+            frame_range=frame_range,
         )
 
     if Task.Export in task:
@@ -387,3 +609,5 @@ def main(input_folder, output_folder, scene_seed, task, task_uniqname, **kwargs)
             filename=f"operative_gin_{task_uniqname}.txt",
             text=gin.operative_config_str(),
         )
+
+    os._exit(0)

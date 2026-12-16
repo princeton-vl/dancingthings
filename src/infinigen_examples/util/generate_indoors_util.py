@@ -3,6 +3,7 @@
 # of this source tree.
 
 # Authors: Alexander Raistrick
+# - Stamatis Alexandropoulos: Added a factory_denylist option
 
 import logging
 import typing
@@ -206,6 +207,7 @@ def restrict_solving(
     solve_max_rooms: int = None,
     solve_max_parent_obj: int = None,
     consgraph_filters: typing.Iterable[str] = None,
+    factory_denylist: set[str] = None,
 ):
     """Restricts solving to a subset of the full house or constraint graph.
 
@@ -219,6 +221,7 @@ def restrict_solving(
     restrict_child_secondary : if specified, limit solving to only place secondary objects of these types (e.g only place mugs, no plates etc)
     solve_max_rooms : only place objects in at most this many rooms (e.g.. only 1 room has objects in it)
     solve_max_parent_obj : only place objects onto at most this many parent objects (e.g. only 1 shelf has objects on it)
+    factory_denylist : exclude specific factory types from all stages (e.g. {'MirrorFactory', 'GlassPanelDoorFactory'})
 
     Returns
     -------
@@ -286,5 +289,15 @@ def restrict_solving(
         logger.info(
             f"restrict_solving filtered consgraph from {old_counts=} {new_counts=} using {consgraph_filters=}"
         )
+
+    if factory_denylist is not None:
+        denied_tags = t.to_tag_set(factory_denylist, fac_context=usage_lookup._factory_lookup)
+        obj_domain = r.Domain({t.Semantics.Object})
+        for denied_tag in denied_tags:
+            exclude_domain = r.Domain({-denied_tag})
+            for k, d in stages.items():
+                if d.intersects(obj_domain):
+                    stages[k] = d.intersection(exclude_domain)
+        logger.info(f"restrict_solving applied factory_denylist={factory_denylist}, excluded tags={denied_tags}")
 
     return stages, problem, quantity_limits

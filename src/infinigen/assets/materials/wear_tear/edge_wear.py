@@ -2,6 +2,7 @@
 # This source code is licensed under the BSD 3-Clause license found in the LICENSE file in the root directory of this source tree.
 
 # Authors: Meenal Parakh
+# - Stamatis Alexandropoulos: modification to stick in the deforming surface
 # Acknowledgement: This file draws inspiration from following sources:
 
 # https://www.youtube.com/watch?v=Aa8gf1pwb4E by Riley Brown
@@ -22,6 +23,16 @@ from infinigen.core.nodes.node_wrangler import Nodes, NodeWrangler
 __all__ = ["EdgeWear", "shader_edge_tear_free_node_group"]
 
 logger = logging.getLogger(__name__)
+
+
+def _uv_socket(nw: NodeWrangler):
+    """Stable UV source (uses SYNC_UV if present; falls back to active UV)."""
+    uv = nw.new_node(Nodes.UVMap)
+    try:
+        uv.uv_map = "SYNC_UV"
+    except Exception:
+        pass
+    return uv.outputs.get("UV")
 
 
 def get_edge_wear_params():
@@ -79,19 +90,18 @@ def shader_edge_tear_free_node_group(
     scratch_density = nw.new_node(Nodes.Value)
     scratch_density.outputs[0].default_value = _scratch_density
 
-    texture_coordinate = nw.new_node(Nodes.TextureCoord)
-
-    mapping = nw.new_node(
-        Nodes.Mapping, input_kwargs={"Vector": texture_coordinate.outputs["Object"]}
-    )
+    # === UV-based coords (replace TextureCoord.Object) ===
+    uv = _uv_socket(nw)
+    mapping = nw.new_node(Nodes.Mapping, input_kwargs={"Vector": uv})
 
     noise_texture = nw.new_node(
         Nodes.NoiseTexture,
         input_kwargs={
             "Vector": mapping,
             "Scale": scratch_mask_randomness,
-            "Detail": 1.0000,
+            "Detail": 1.0,
         },
+        attrs={"noise_dimensions": "2D"},
     )
 
     color_ramp = nw.new_node(
@@ -163,8 +173,9 @@ def shader_edge_tear_free_node_group(
         input_kwargs={
             "Vector": mapping,
             "Scale": worn_off_mask_randomness,
-            "Detail": 1.0000,
+            "Detail": 1.0,
         },
+        attrs={"noise_dimensions": "2D"},
     )
 
     color_ramp_2 = nw.new_node(
@@ -231,37 +242,29 @@ def shader_edge_tear_free_node_group(
     )
 
     mapping_1 = nw.new_node(
-        Nodes.Mapping,
-        input_kwargs={
-            "Vector": texture_coordinate.outputs["Object"],
-            "Scale": (10.0000, 1.0000, 1.0000),
-        },
+        Nodes.Mapping, input_kwargs={"Vector": uv, "Scale": (10.0, 1.0, 1.0)}
     )
 
     voronoi_texture = nw.new_node(
         Nodes.VoronoiTexture,
         input_kwargs={"Vector": mapping_1, "Scale": scratch_density},
-        attrs={"feature": "DISTANCE_TO_EDGE"},
+        attrs={"feature": "DISTANCE_TO_EDGE", "voronoi_dimensions": "2D"},
     )
 
     mapping_2 = nw.new_node(
-        Nodes.Mapping,
-        input_kwargs={
-            "Vector": texture_coordinate.outputs["Object"],
-            "Scale": (1.0000, 10.0000, 1.0000),
-        },
+        Nodes.Mapping, input_kwargs={"Vector": uv, "Scale": (1.0, 10.0, 1.0)}
     )
 
     scale = nw.new_node(
         Nodes.VectorMath,
-        input_kwargs={0: scratch_density, "Scale": 2.0000},
+        input_kwargs={0: scratch_density, "Scale": 2.0},
         attrs={"operation": "SCALE"},
     )
 
     voronoi_texture_1 = nw.new_node(
         Nodes.VoronoiTexture,
         input_kwargs={"Vector": mapping_2, "Scale": scale.outputs["Vector"]},
-        attrs={"feature": "DISTANCE_TO_EDGE"},
+        attrs={"feature": "DISTANCE_TO_EDGE", "voronoi_dimensions": "2D"},
     )
 
     multiply_4 = nw.new_node(
@@ -388,6 +391,23 @@ class EdgeWear:
             )
 
             final_bsdf.label = MARKER_LABEL
+
+        try:
+            from infinigen.assets.composition.material_sync import (
+                retarget_materials_on_object_to_uv,
+            )
+
+            retarget_materials_on_object_to_uv(
+                obj,
+                ensure_uv=True,
+                unwrap_if_missing_uv=True,
+                tiles_safe_3d=True,
+                aggressive_texcoord_rewire=True,
+                rewire_newgeo_position=True,
+                force_coord_proxy=True,
+            )
+        except Exception:
+            pass
 
         return
 

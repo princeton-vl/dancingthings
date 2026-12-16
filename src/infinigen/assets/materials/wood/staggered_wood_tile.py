@@ -3,6 +3,7 @@
 
 
 # Authors: Lingjie Mei
+# - Stamatis Alexandropoulos: DancingThings additions
 
 from infinigen.assets.materials.ceramic import tile
 
@@ -14,6 +15,6 @@ __all__ = ["StaggeredWoodTile"]
 class StaggeredWoodTile:
     def generate(self):
         shader_func = shader_wood
-        return tile.Tile().generate(shader_func, "staggered")
+        return tile.Tile().generate(shader_func=shader_func, shape="staggered")
 
     __call__ = generate

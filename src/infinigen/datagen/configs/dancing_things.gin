@@ -1,0 +1,10 @@
+# DancingThings has three types of scenes: closed, sky_onewall and sky_allwalls as we explain in the README. 
+# Here we decide which type each scene gets when none is named on the command line.
+# Round robin over the three types (closed, sky_onewall, sky_allwalls, closed, ...), so N scenes split into exact thirds.
+# If we name one cell in --configs (e.g. --configs ... dancing_things closed) overrides this and uses that cell for every scene.
+sample_scene_spec.config_distribution = [
+    ("closed", 1),
+    ("sky_onewall", 1),
+    ("sky_allwalls", 1),
+]
+sample_scene_spec.config_sample_mode = "roundrobin"

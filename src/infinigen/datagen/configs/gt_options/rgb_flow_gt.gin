@@ -1,0 +1,15 @@
+iterate_scene_tasks.camera_dependent_tasks = [
+    {'name': 'savemesh', 'func': @queue_mesh_save},
+    {'name': 'opengl', 'func': @queue_opengl},
+    {'name': 'rendereevee', 'func': @queue_render_eevee},
+]
+
+iterate_scene_tasks.finalize_tasks = [
+    {'name': 'computemasks', 'func': @queue_compute_masks},
+    {'name': 'optimize', 'func': @queue_optimize_gt},
+    {'name': 'maskedflow', 'func': @queue_compute_masked_flow2d},
+    {'name': 'deletefineblend', 'func': @queue_delete_fine_blend},
+]
+
+queue_opengl.flow3d_depth_only = True
+queue_render_eevee.render_type = 'full'

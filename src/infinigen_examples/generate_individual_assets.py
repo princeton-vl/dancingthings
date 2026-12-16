@@ -7,6 +7,7 @@
 # - Lingjie Mei
 # - Alex Raistrick
 # - Karhan Kayan - add fire option
+# - Stamatis Alexandropoulos: add dancingthings deformation
 
 import argparse
 import logging
@@ -62,6 +63,9 @@ from infinigen.core.util.logging import save_polycounts
 from infinigen.core.util.math import FixedSeed
 from infinigen.core.util.test_utils import import_item, load_txt_list
 from infinigen.tools import export
+
+from infinigen_examples.dancing_things import textures
+from infinigen_examples.spd import spd_deform
 
 logging.basicConfig(
     format="[%(asctime)s.%(msecs)03d] [%(name)s] [%(levelname)s] | %(message)s",
@@ -200,6 +204,11 @@ def build_scene_asset(args, cls, idx):
         i = np.argmax(np.array(sizes))
         asset = meshes[i]
     _strip_modifiers(args, asset, parent)
+
+    if "dancing_things" in args.configs and asset is not None and asset.type == "MESH":
+        init.apply_scene_seed(str(idx))
+        spd_deform(asset)
+        textures.apply()
 
     return asset
 

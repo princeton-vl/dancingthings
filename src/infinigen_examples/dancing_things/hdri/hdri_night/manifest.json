@@ -1,0 +1,385 @@
+{
+ "source": "https://polyhaven.com (CC0)",
+ "category": "skies (hdri_night)",
+ "resolution": "4k",
+ "assets": {
+  "clarens_night_01": {
+   "file": "clarens_night_01_4k.hdr",
+   "md5": "ff059b36e7cc440d1d8e0853a49bf3d2",
+   "size": 27272498,
+   "categories": [
+    "natural light",
+    "nature",
+    "outdoor",
+    "partly cloudy",
+    "high contrast",
+    "skies",
+    "night"
+   ],
+   "authors": [
+    "Dimitrios Savva",
+    "Jarod Guest"
+   ]
+  },
+  "clarens_night_02": {
+   "file": "clarens_night_02_4k.hdr",
+   "md5": "603c316f29210d3afad59e3221b5d0e3",
+   "size": 26702482,
+   "categories": [
+    "natural light",
+    "outdoor",
+    "nature",
+    "partly cloudy",
+    "high contrast",
+    "skies",
+    "night"
+   ],
+   "authors": [
+    "Dimitrios Savva",
+    "Jarod Guest"
+   ]
+  },
+  "kloppenheim_02": {
+   "file": "kloppenheim_02_4k.hdr",
+   "md5": "041a4abf156b5f88c1ae7d76214468f5",
+   "size": 27641994,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "night",
+    "clear",
+    "high contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "kloppenheim_02_puresky": {
+   "file": "kloppenheim_02_puresky_4k.hdr",
+   "md5": "25119faf6bad4d58d19e2f28e193d804",
+   "size": 21972975,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "night",
+    "clear",
+    "high contrast",
+    "natural light",
+    "pure skies"
+   ],
+   "authors": [
+    "Greg Zaal",
+    "Jarod Guest"
+   ]
+  },
+  "kloppenheim_04": {
+   "file": "kloppenheim_04_4k.hdr",
+   "md5": "11f2eb58fbec6c69c04f8f3337b6d463",
+   "size": 26732329,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "night",
+    "overcast",
+    "low contrast",
+    "artificial light"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "kloppenheim_07": {
+   "file": "kloppenheim_07_4k.hdr",
+   "md5": "8658f900d16f5edaad8c198a6f2e4fcb",
+   "size": 26535613,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "night",
+    "overcast",
+    "low contrast",
+    "natural light",
+    "artificial light"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "kloppenheim_07_puresky": {
+   "file": "kloppenheim_07_puresky_4k.hdr",
+   "md5": "f88d16589849778174261f25a676f2b4",
+   "size": 19356904,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "night",
+    "overcast",
+    "low contrast",
+    "natural light",
+    "artificial light",
+    "pure skies"
+   ],
+   "authors": [
+    "Greg Zaal",
+    "Jarod Guest"
+   ]
+  },
+  "moonless_golf": {
+   "file": "moonless_golf_4k.hdr",
+   "md5": "bdbb3b2a8216e2b1091edaa2a160f0c7",
+   "size": 26665668,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "night",
+    "clear",
+    "medium contrast",
+    "natural light",
+    "artificial light"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "moonlit_golf": {
+   "file": "moonlit_golf_4k.hdr",
+   "md5": "a0b6d9825b5a326e8703a251e110553c",
+   "size": 27968841,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "night",
+    "clear",
+    "high contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "qwantani_moon_noon": {
+   "file": "qwantani_moon_noon_4k.hdr",
+   "md5": "d743c2f70019ab08ac8d05be6b0f5d71",
+   "size": 25427821,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "high contrast",
+    "clear",
+    "night"
+   ],
+   "authors": [
+    "Greg Zaal",
+    "Jarod Guest"
+   ]
+  },
+  "qwantani_moon_noon_puresky": {
+   "file": "qwantani_moon_noon_puresky_4k.hdr",
+   "md5": "9bb9a0b94f054ed9a4ab5f40a34e1003",
+   "size": 18849376,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "high contrast",
+    "clear",
+    "night",
+    "pure skies"
+   ],
+   "authors": [
+    "Greg Zaal",
+    "Jarod Guest"
+   ]
+  },
+  "qwantani_moonrise": {
+   "file": "qwantani_moonrise_4k.hdr",
+   "md5": "ab90a8ee9132afcb6a7c1b515c3742a5",
+   "size": 26057005,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "high contrast",
+    "clear",
+    "night"
+   ],
+   "authors": [
+    "Greg Zaal",
+    "Jarod Guest"
+   ]
+  },
+  "qwantani_moonrise_puresky": {
+   "file": "qwantani_moonrise_puresky_4k.hdr",
+   "md5": "47d0df8c2e0d3c411ceb4dd222bdd1a1",
+   "size": 19262308,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "high contrast",
+    "clear",
+    "night",
+    "pure skies"
+   ],
+   "authors": [
+    "Greg Zaal",
+    "Jarod Guest"
+   ]
+  },
+  "qwantani_night": {
+   "file": "qwantani_night_4k.hdr",
+   "md5": "84d6eb02c0bc53102b6f15432cd01484",
+   "size": 27265888,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "clear",
+    "low contrast",
+    "night"
+   ],
+   "authors": [
+    "Greg Zaal",
+    "Jarod Guest"
+   ]
+  },
+  "qwantani_night_puresky": {
+   "file": "qwantani_night_puresky_4k.hdr",
+   "md5": "acd645e92308841aa0c82eada9830f2d",
+   "size": 21221482,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "clear",
+    "low contrast",
+    "night",
+    "pure skies"
+   ],
+   "authors": [
+    "Greg Zaal",
+    "Jarod Guest"
+   ]
+  },
+  "rogland_clear_night": {
+   "file": "rogland_clear_night_4k.hdr",
+   "md5": "24f1045ef4a6402adc3ab1454a11dd42",
+   "size": 27915523,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "clear",
+    "low contrast",
+    "night",
+    "collection: namaqualand"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "rogland_moonlit_night": {
+   "file": "rogland_moonlit_night_4k.hdr",
+   "md5": "f6a432c6315ccdba78831c0f41ff34e5",
+   "size": 26495692,
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "partly cloudy",
+    "high contrast",
+    "night",
+    "collection: namaqualand"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "rooftop_night": {
+   "file": "rooftop_night_4k.hdr",
+   "md5": "29ff31cdd0d50c4e3ab0ef7bcd55ed7b",
+   "size": 25900304,
+   "categories": [
+    "outdoor",
+    "skies",
+    "urban",
+    "sunrise-sunset",
+    "partly cloudy",
+    "high contrast",
+    "artificial light",
+    "night"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "sandsloot": {
+   "file": "sandsloot_4k.hdr",
+   "md5": "5070744fbc9c233c6a83300ccb2e7f04",
+   "size": 26965857,
+   "categories": [
+    "artificial light",
+    "night",
+    "outdoor",
+    "nature",
+    "high contrast",
+    "partly cloudy",
+    "skies"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "satara_night": {
+   "file": "satara_night_4k.hdr",
+   "md5": "44de37408050dfc685b9d2c610a47ed9",
+   "size": 30113260,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "clear",
+    "night",
+    "high contrast",
+    "artificial light"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  },
+  "satara_night_no_lamps": {
+   "file": "satara_night_no_lamps_4k.hdr",
+   "md5": "eb93139b553c68837cc8b674728a7d0b",
+   "size": 29851032,
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "clear",
+    "night",
+    "low contrast",
+    "natural light"
+   ],
+   "authors": [
+    "Greg Zaal"
+   ]
+  }
+ }
+}

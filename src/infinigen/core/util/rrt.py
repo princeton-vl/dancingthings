@@ -3,8 +3,10 @@
 
 # Authors:
 # - Dylan Li: primary author
+# - Stamatis Alexandropoulos: Camera speed for DancingThings
 
 import logging
+import math
 from functools import partial
 from math import ceil
 
@@ -15,10 +17,32 @@ from mathutils import Euler, Vector, bvhtree
 from numpy.matlib import repmat
 from numpy.random import uniform as U
 
+from infinigen.core import init
 from infinigen.core.placement.animation_policy import PolicyError
 from infinigen.core.util.random import random_general
 
 logger = logging.getLogger(__name__)
+
+
+_CAMSPEED = {}
+
+def _camspeed_state(speed_level):
+    if not _CAMSPEED:
+        lo, hi = float(speed_level[0]), float(speed_level[1])
+        level = math.exp(
+            init.scene_rng("dist_camspeed").uniform(math.log(lo), math.log(hi))
+        )
+        _CAMSPEED.update(
+            level=level, jit=init.scene_rng("dist_camspeed_jitter"), n=0, sum=0.0
+        )
+        logger.warning(
+            "CAMSPEED on  seed=%s  level=%.3f m/s  (log-uniform [%.2f, %.2f])",
+            init.SCENE_SEED_STR,
+            level,
+            lo,
+            hi,
+        )
+    return _CAMSPEED
 
 
 @gin.configurable
@@ -421,8 +445,12 @@ class AnimPolicyRRT:
         rot=("normal", 0, [20, 20, 20], 3),
         start=None,
         goal=None,
+        speed_level=None,
+        speed_jitter=(0.7, 1.3),
     ):
         self.speed = speed
+        self.speed_level = speed_level
+        self.speed_jitter = speed_jitter
         self.rot = rot
         self.start = start
         self.goal = goal
@@ -441,6 +469,21 @@ class AnimPolicyRRT:
         self.ind = max(0, self.ind - 1)
 
     def __call__(self, obj, frame_curr, bvh, retry_pct=0):
+        if self.speed_level is not None:
+            st = _camspeed_state(self.speed_level)
+            v = st["level"] * st["jit"].uniform(*self.speed_jitter)
+            self.speed = ("uniform", v, v)
+            st["n"] += 1
+            st["sum"] += v
+            if st["n"] <= 3 or st["n"] % 25 == 0:
+                logger.warning(
+                    "CAMSPEED waypoint %d speed %.3f m/s (level %.3f, mean so far %.3f)",
+                    st["n"],
+                    v,
+                    st["level"],
+                    st["sum"] / st["n"],
+                )
+
         start = obj.location if self.start is None else self.start
 
         if retry_pct != 0:

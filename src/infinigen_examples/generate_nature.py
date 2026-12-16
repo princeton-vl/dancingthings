@@ -1094,6 +1094,7 @@ def get_parser():
             "fine_terrain",
             "ground_truth",
             "render",
+            "render_eevee",
             "mesh_save",
             "export",
         ],

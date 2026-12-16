@@ -2,6 +2,7 @@
 # This source code is licensed under the BSD 3-Clause license found in the LICENSE file in the root directory of this source tree.
 
 # Authors: Alexander Raistrick
+# - Karhan Kayan: get suffix without frame
 
 from copy import copy
 from pathlib import Path
@@ -23,6 +24,24 @@ def get_suffix(indices):
             suffix += "_" + f"{val:04d}"
         else:
             suffix += "_" + str(val)
+
+    return suffix
+
+
+def get_suffix_without_frame(indices):
+    """Get suffix without the frame number component for folder naming."""
+    suffix = ""
+
+    if indices is None:
+        return suffix
+
+    indices = copy(indices)
+
+    for key in SUFFIX_ORDERING:
+        if key == "frame":
+            continue  # Skip frame number
+        val = indices.get(key, 0)
+        suffix += "_" + str(val)
 
     return suffix
 

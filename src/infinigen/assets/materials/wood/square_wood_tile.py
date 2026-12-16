@@ -3,6 +3,7 @@
 
 
 # Authors: Lingjie Mei
+# - Stamatis Alexandropoulos: DancingThings additions
 
 from infinigen.assets.materials.ceramic import tile
 
@@ -14,7 +15,7 @@ __all__ = ["SquareWoodTile"]
 class SquareWoodTile:
     def generate(self):
         shader_func = shader_wood
-        return tile.Tile().generate(shader_func, "square")
+        return tile.Tile().generate(shader_func=shader_func, shape="square")
 
     __call__ = generate
 

@@ -4,6 +4,7 @@
 from functools import partial
 
 # Authors: Lingjie Mei
+# Stamatis Alexandropoulos: tile modification to stick in the deforming surface
 from inspect import signature
 
 import numpy as np
@@ -33,8 +34,58 @@ __all__ = [
     "get_shader_funcs",
 ]
 
+SYNC_UV = "SYNC_UV"
+TEXTURE_VECTOR_NODE_TYPES = {
+    "TEX_BRICK",
+    "TEX_CHECKER",
+    "TEX_GRADIENT",
+    "TEX_MAGIC",
+    "TEX_MUSGRAVE",
+    "TEX_NOISE",
+    "TEX_VORONOI",
+    "TEX_WAVE",
+    "TEX_WHITE_NOISE",
+}
 
-def mix_shader(nw, base_shader, offset, rotations, mortar, alternating, selections):
+
+def _uv_socket(nw: NodeWrangler):
+    uv = nw.new_node(Nodes.UVMap)
+    try:
+        uv.uv_map = SYNC_UV
+    except Exception:
+        pass
+    return uv.outputs.get("UV")
+
+
+def _as_socket(coord):
+    if hasattr(coord, "outputs"):
+        return coord.outputs.get("Vector") or coord.outputs[0]
+    return coord
+
+
+def _use_sticky_coord_for_coordinates(nw, node, sticky_coord):
+    sticky_coord = _as_socket(sticky_coord)
+    for name in ["Generated", "Object", "Position", "UV"]:
+        if name not in node.outputs:
+            continue
+        links = list(nw.find_to(node.outputs[name]))
+        for link in links:
+            dst = link.to_socket
+            nw.links.remove(link)
+            nw.connect_input(sticky_coord, dst)
+
+
+def _use_sticky_coord_for_unlinked_texture_vectors(nw, sticky_coord):
+    sticky_coord = _as_socket(sticky_coord)
+    for node in nw.nodes:
+        if getattr(node, "type", "") not in TEXTURE_VECTOR_NODE_TYPES:
+            continue
+        vec = node.inputs.get("Vector")
+        if vec is not None and not vec.is_linked:
+            nw.connect_input(sticky_coord, vec)
+
+
+def mix_shader(nw, base_shader, offset, rotations, mortar, alternating, selections, sticky_coord=None):
     n = len(selections) + 1
     seeds = (
         np.random.randint(0, 1e7, n) if alternating else [np.random.randint(1e7)] * n
@@ -116,8 +167,11 @@ def mix_shader(nw, base_shader, offset, rotations, mortar, alternating, selectio
             input_kwargs={"Factor": sel, "A": rotation, "B": rot},
             attrs={"data_type": "FLOAT"},
         )
-    for node in nw.find(Nodes.TextureCoord)[1:] + nw.find(Nodes.NewGeometry):
-        surface_utils.perturb_coordinates(nw, node, offset, rotation)
+    if sticky_coord is None:
+        sticky_coord = _uv_socket(nw)
+    for node in nw.find(Nodes.TextureCoord) + nw.find(Nodes.NewGeometry):
+        _use_sticky_coord_for_coordinates(nw, node, sticky_coord)
+    _use_sticky_coord_for_unlinked_texture_vectors(nw, sticky_coord)
     disp = nw.add(
         disp,
         nw.new_node(
@@ -140,9 +194,9 @@ def shader_square_tile(
     if alternating is None:
         alternating = uniform() < 0.75
     size = log_uniform(0.2, 0.4)
-    vec = nw.new_node(Nodes.TextureCoord).outputs["Object"]
-    normal = nw.new_node(Nodes.ShaderNodeNormalMap).outputs["Normal"]
+    vec = _uv_socket(nw)
     if vertical:
+        normal = nw.new_node(Nodes.ShaderNodeNormalMap).outputs["Normal"]
         vec = nw.combine(
             nw.separate(nw.vector_math("CROSS_PRODUCT", vec, normal))[-1],
             nw.separate(vec)[-1],
@@ -180,7 +234,7 @@ def shader_square_tile(
         ).outputs[1]
     ]
     rotations = np.pi / 2 * np.arange(2)
-    mix_shader(nw, base_shader, offset, rotations, mortar, alternating, selections)
+    mix_shader(nw, base_shader, offset, rotations, mortar, alternating, selections, sticky_coord=vec)
 
 
 def shader_rectangle_tile(
@@ -189,9 +243,9 @@ def shader_rectangle_tile(
     if alternating is None:
         alternating = uniform() < 0.75
     size = log_uniform(0.2, 0.4)
-    vec = nw.new_node(Nodes.TextureCoord).outputs["Object"]
-    normal = nw.new_node(Nodes.ShaderNodeNormalMap).outputs["Normal"]
+    vec = _uv_socket(nw)
     if vertical:
+        normal = nw.new_node(Nodes.ShaderNodeNormalMap).outputs["Normal"]
         vec = nw.combine(
             nw.separate(nw.vector_math("CROSS_PRODUCT", vec, normal))[-1],
             nw.separate(vec)[-1],
@@ -228,7 +282,7 @@ def shader_rectangle_tile(
         ).outputs[1]
     ]
     rotations = np.pi / 2 * np.arange(2)
-    mix_shader(nw, base_shader, offset, rotations, mortar, alternating, selections)
+    mix_shader(nw, base_shader, offset, rotations, mortar, alternating, selections, sticky_coord=vec)
 
 
 def shader_hexagon_tile(
@@ -237,9 +291,9 @@ def shader_hexagon_tile(
     if alternating is None:
         alternating = uniform() < 0.6
     size = log_uniform(0.15, 0.3)
-    vec = nw.new_node(Nodes.TextureCoord).outputs["Object"]
-    normal = nw.new_node(Nodes.ShaderNodeNormalMap).outputs["Normal"]
+    vec = _uv_socket(nw)
     if vertical:
+        normal = nw.new_node(Nodes.ShaderNodeNormalMap).outputs["Normal"]
         vec = nw.combine(
             nw.separate(nw.vector_math("CROSS_PRODUCT", vec, normal))[-1],
             nw.separate(vec)[-1],
@@ -306,6 +360,7 @@ def shader_hexagon_tile(
             nw.math("LESS_THAN", fraction, 2 / 3),
             nw.math("LESS_THAN", fraction, 1 / 3),
         ],
+        sticky_coord=vec,
     )
 
 
@@ -322,9 +377,9 @@ def shader_staggered_tile(
     if vertical_scale is None:
         vertical_scale = horizontal_scale * log_uniform(0.05, 0.2)
 
-    vec = nw.new_node(Nodes.TextureCoord).outputs["Object"]
-    normal = nw.new_node(Nodes.ShaderNodeNormalMap).outputs["Normal"]
+    vec = _uv_socket(nw)
     if vertical:
+        normal = nw.new_node(Nodes.ShaderNodeNormalMap).outputs["Normal"]
         vec = nw.combine(
             nw.separate(nw.vector_math("CROSS_PRODUCT", vec, normal))[-1],
             nw.separate(vec)[-1],
@@ -350,7 +405,7 @@ def shader_staggered_tile(
         ).outputs.get,
         ["Color", "Fac"],
     )
-    mix_shader(nw, base_shader, offset, [0], mortar, alternating, [])
+    mix_shader(nw, base_shader, offset, [0], mortar, alternating, [], sticky_coord=vec)
 
 
 def shader_crossed_tile(
@@ -363,9 +418,9 @@ def shader_crossed_tile(
     **kwargs,
 ):
     n = np.random.randint(4, 8)
-    vec = nw.new_node(Nodes.TextureCoord).outputs["Object"]
-    normal = nw.new_node(Nodes.ShaderNodeNormalMap).outputs["Normal"]
+    vec = _uv_socket(nw)
     if vertical:
+        normal = nw.new_node(Nodes.ShaderNodeNormalMap).outputs["Normal"]
         vec = nw.combine(
             nw.separate(nw.vector_math("CROSS_PRODUCT", vec, normal))[-1],
             nw.separate(vec)[-1],
@@ -440,7 +495,8 @@ def shader_crossed_tile(
     )
 
     mix_shader(
-        nw, base_shader, offset, [0, np.pi / 2], mortar, alternating, [selection]
+        nw, base_shader, offset, [0, np.pi / 2], mortar, alternating, [selection],
+        sticky_coord=vec,
     )
 
 
@@ -450,9 +506,9 @@ def shader_composite_tile(
     if alternating is None:
         alternating = uniform() < 0.75
     size = log_uniform(0.2, 0.4)
-    vec = nw.new_node(Nodes.TextureCoord).outputs["Object"]
-    normal = nw.new_node(Nodes.ShaderNodeNormalMap).outputs["Normal"]
+    vec = _uv_socket(nw)
     if vertical:
+        normal = nw.new_node(Nodes.ShaderNodeNormalMap).outputs["Normal"]
         vec = nw.combine(
             nw.separate(nw.vector_math("CROSS_PRODUCT", vec, normal))[-1],
             nw.separate(vec)[-1],
@@ -515,7 +571,7 @@ def shader_composite_tile(
         input_kwargs={"Factor": selections[0], "A": offset_h, "B": offset_v},
         attrs={"data_type": "VECTOR"},
     )
-    mix_shader(nw, base_shader, offset, rotations, mortar, alternating, selections)
+    mix_shader(nw, base_shader, offset, rotations, mortar, alternating, selections, sticky_coord=vec)
 
 
 def get_shader_funcs():

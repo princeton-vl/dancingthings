@@ -69,13 +69,24 @@ def parse_seed(seed, task=None):
     return int_hash(seed), "hashed string to integer"
 
 
+SCENE_SEED_STR = None
+
+
 def apply_scene_seed(seed, task=None):
+    global SCENE_SEED_STR
     scene_seed, reason = parse_seed(seed, task)
+    SCENE_SEED_STR = str(seed) if seed is not None else str(scene_seed)
     logger.info(f"Converted {seed=} to {scene_seed=}, {reason}")
     gin.constant("OVERALL_SEED", scene_seed)
     random.seed(scene_seed)
     np.random.seed(scene_seed)
     return scene_seed
+
+
+def scene_rng(tag):
+    if SCENE_SEED_STR is None:
+        raise RuntimeError("init.apply_scene_seed() must run before init.scene_rng()")
+    return random.Random(f"{SCENE_SEED_STR}|{tag}")
 
 
 def sanitize_override(override: list):
